@@ -1,0 +1,39 @@
+# Local/external upstream clones (respects MESHES-LICENSE and keeps repo clean)
+third_party/
+assets/generated/
+runs/
+logs/
+outputs/
+*.pyc
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+dist/
+build/
+.DS_Store
+
+# Rebuildable training exports and local video reviews
+/data/rlpd/
+/docs/videos/
+
+# Generated diagnostic reports. Preserve manifests, indexes, fixtures and retarget_report.json.
+/data/allex_pen_spin_augmented/augment_report.json
+/data/allex_pen_spin_augmented/cradle_hub*/bridge_search.json
+/data/allex_pen_spin_augmented/cradle_hub*/feasibility_report.json
+/data/allex_pen_spin_augmented/cradle_hub*/zero_shot*.json
+
+# Stray local outputs and external mesh geometry
+*.stl
+*.STL
+*.obj
+*.OBJ
+*.usd
+*.usda
+*.usdc
+*.usdz
+*.tfevents.*
+*.train.log
+.coverage
+htmlcov/

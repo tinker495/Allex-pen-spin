@@ -1,0 +1,60 @@
+kind: flashsac
+name: blind_geared_nominal
+description: "Head-to-head arm 3: Geared hand at nominal stiff PD (kp=1.00x, kv=1.00x, 8x friction, 0.08 damping)"
+
+task: blind_cradle_hub
+env_kwargs:
+  dr_spec: geared_nominal
+backend: mjlab
+device: cuda:0
+jax_arrays: true
+reuse_for_eval: true
+share_actor_obs: false
+
+actor_blocks: [512, 512]
+critic_blocks: [512, 512]
+activation: relu
+compute_dtype: bfloat16
+n_atoms: 101
+
+steps: 10000000
+workers: 2048
+batch_size: 4096
+train_freq: 2048
+gradient_steps: 16
+max_updates_per_chunk: 32
+buffer_size: 500000
+memory_backend: gpu
+learning_starts: 51200
+
+# Symmetric actor-only warm start (fresh critic/optimizer/temperature/normalizer) + online simulation with fixed hand parameters.
+init_actor_params: runs/blind_rlpd/best
+offline_data: null
+offline_ratio: 0.0
+actor_warmup_updates: 1000
+
+optimizer: adam
+optimizer_eps: 1.0e-8
+learning_rate: 0.0001
+learning_rate_end: 0.000025
+gamma: 0.99
+n_step: 3
+target_network_update_tau: 0.01
+reward_normalization: true
+normalized_G_max: 5.0
+ent_coef: auto_0.003
+sigma_target: 0.15
+actor_update_period: 2
+actor_cvar_alpha: 0.5
+actor_cvar_weight: 0.30
+actor_noise_zeta_mu: 1.0
+actor_noise_zeta_max: 50
+use_checkpointing: false
+
+eval_num: 5
+eval_eps: null
+save_eval_checkpoint: true
+log_interval: 102400
+experiment_name: allex_blind_geared_nominal
+out: runs/blind_geared_nominal
+seed: 0

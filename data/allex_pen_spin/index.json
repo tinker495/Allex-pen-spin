@@ -1,0 +1,70 @@
+{
+  "schema": "allex_pen_clips:1",
+  "frame_dt": 0.02,
+  "frame": "R_Palm_Link",
+  "quaternion_order": "wxyz",
+  "attribution": "Retargeted from unitreerobotics/unitree_dex5s_pen_spin (BSD-3-Clause).",
+  "clip_count": 10,
+  "clips": [
+    {
+      "clip_id": "clip_001",
+      "file": "clip_001.npz",
+      "frames": 471,
+      "sha256": "206375fb8c5851ffaf26c2c0590904068af9071f21624e9fc7780aa0509f6c90"
+    },
+    {
+      "clip_id": "clip_002",
+      "file": "clip_002.npz",
+      "frames": 880,
+      "sha256": "8cd665bf155c6ab4d63162848697efa47d3158f23ab9c8015f2abc80ac57f188"
+    },
+    {
+      "clip_id": "clip_004",
+      "file": "clip_004.npz",
+      "frames": 675,
+      "sha256": "1d35b5eb1fae0dd8c7ad3782fd16a6c382a11f510288e1911f3208e03aa415eb"
+    },
+    {
+      "clip_id": "clip_005",
+      "file": "clip_005.npz",
+      "frames": 645,
+      "sha256": "8af229d4e568564b2a67aef118aad7a578ea8c93c0fa8588eef6ada5e4ef03e0"
+    },
+    {
+      "clip_id": "clip_006",
+      "file": "clip_006.npz",
+      "frames": 703,
+      "sha256": "cf42cd40708eed2484316d7ef8fd3294b56f816c8ba746271eb85ea5a50604b2"
+    },
+    {
+      "clip_id": "clip_007",
+      "file": "clip_007.npz",
+      "frames": 643,
+      "sha256": "ec7e72398a4427181c5601766619c3b46d02ee324414485389e19dd6289cfa0a"
+    },
+    {
+      "clip_id": "clip_008",
+      "file": "clip_008.npz",
+      "frames": 666,
+      "sha256": "670159e623c4868703cdc995fc7819e529e07c95f47329671ae5003567cb4783"
+    },
+    {
+      "clip_id": "clip_009",
+      "file": "clip_009.npz",
+      "frames": 673,
+      "sha256": "861219d68f5b4e7b8583f901055be36ca05aff394b1fc62bfa2335755bbabb6c"
+    },
+    {
+      "clip_id": "clip_010",
+      "file": "clip_010.npz",
+      "frames": 666,
+      "sha256": "2d7e917c0ca9a82ddc7e8502f2bb914cce9e80947f0d57edc718b681c81d47a1"
+    },
+    {
+      "clip_id": "clip_011",
+      "file": "clip_011.npz",
+      "frames": 680,
+      "sha256": "15aaa8cc25dd7a8d17cd6d80f34440518f296ecdc62955354e4ea0e60c468b88"
+    }
+  ]
+}

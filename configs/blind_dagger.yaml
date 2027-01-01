@@ -1,0 +1,43 @@
+# 25 iterations x 512 environments x 400 steps = 5,120,000 labels.
+kind: dagger
+name: blind_dagger
+description: "Blind DAgger with pure-synthetic palm-normal clips and Cradle-Hub chains (512x2, 5.12M labels)"
+
+teacher: runs/synth_mimic
+out: runs/blind_dagger
+overwrite: true
+
+affine_label: exact
+obs_rms_norm: false
+
+backend: mjlab
+device: cuda:0
+num_envs: 512
+dagger_iters: 25
+rollout_steps: 400
+betas: [1.0, 0.7, 0.4, 0.2, 0.1, 0.0]
+train_epochs: 4
+batch_size: 4096
+learning_rate: 0.0003
+weight_decay: 0.0001
+loss: mse
+hidden: [512, 512]
+history: 32
+
+clips: palm_synth
+start_states: data/allex_pen_spin_augmented/start_states_palm_synth.npz
+hub_chains_dir: data/allex_pen_spin_augmented/cradle_hub_synth/chains
+omega_cmd: clip
+omega_jitter: 0.45  # The synthetic speed tiers then overlap over about 0.5-3.6 rad/s.
+cmd_axis_jitter_deg: 0.0
+hold_fraction: 0.10
+
+aux_loss_weight: 0.2
+# The hub task has no failure penalty and no anti-stall penalty, so the recorded rewards are used as they are.
+save_rlpd_dataset: data/rlpd/blind_dagger.npz
+
+eval_standalone: true
+eval_every: 5
+eval_steps: 500
+eval_clips: [all]
+seed: 0

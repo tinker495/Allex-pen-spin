@@ -1,0 +1,121 @@
+{
+  "schema": "allex_pen_clips:1",
+  "frame_dt": 0.02,
+  "frame": "R_Palm_Link",
+  "quaternion_order": "wxyz",
+  "clip_count": 16,
+  "clips": [
+    {
+      "clip_id": "chain_synth_palm_spin_ccw__synth_palm_spin_cw",
+      "file": "chain_synth_palm_spin_ccw__synth_palm_spin_cw.npz",
+      "frames": 771,
+      "kind": "cradle_chain",
+      "sha256": "ad15aa6ca1e091c93c9e56a7eaec828fee130d310a705aab7c0e74f8d82d4959"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw__synth_palm_spin_ccw_med",
+      "file": "chain_synth_palm_spin_cw__synth_palm_spin_ccw_med.npz",
+      "frames": 512,
+      "kind": "cradle_chain",
+      "sha256": "82d50409a70c8065884b64ffd21f0cb76e68827baf26b3b93b9422d279d782c9"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_ccw_med__synth_palm_spin_ccw",
+      "file": "chain_synth_palm_spin_ccw_med__synth_palm_spin_ccw.npz",
+      "frames": 741,
+      "kind": "cradle_chain",
+      "sha256": "25ad149ba0e2250aa787f71ca7a9dd4c02ddf56f2c134ffe4cd9f2be3dac2a40"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw__clip_001",
+      "file": "chain_synth_palm_spin_cw__clip_001.npz",
+      "frames": 900,
+      "kind": "cradle_chain",
+      "sha256": "ea60a521aa003efa61d16354985a530da2b9f21e253252788d8bf4c0de423481"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw_med__clip_001",
+      "file": "chain_synth_palm_spin_cw_med__clip_001.npz",
+      "frames": 900,
+      "kind": "cradle_chain",
+      "sha256": "950128ebf3063312bffaf4dbe622c34abcc3e8649c06c93768693d7ce589cba3"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_ccw_med__clip_004",
+      "file": "chain_synth_palm_spin_ccw_med__clip_004.npz",
+      "frames": 900,
+      "kind": "cradle_chain",
+      "sha256": "53467a51185aafc1874dfdfd2cd9c021f95f1671fb6305bab34d4b982d7aac77"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_ccw__clip_006",
+      "file": "chain_synth_palm_spin_ccw__clip_006.npz",
+      "frames": 900,
+      "kind": "cradle_chain",
+      "sha256": "b99e5804e1bfba553d5e607553af775538d8221fb2baf5860da3a62aed5fcad0"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw_med__clip_007",
+      "file": "chain_synth_palm_spin_cw_med__clip_007.npz",
+      "frames": 900,
+      "kind": "cradle_chain",
+      "sha256": "9956daed0c76fdf016d3dba4894631ac3a451cfb848b682966559a90843a2d22"
+    },
+    {
+      "clip_id": "chain_clip_001__synth_palm_spin_cw",
+      "file": "chain_clip_001__synth_palm_spin_cw.npz",
+      "frames": 900,
+      "kind": "cradle_chain",
+      "sha256": "c6694b41bc54db3d588554b37c9f660d259e317362377106cf5e9f6406e312e5"
+    },
+    {
+      "clip_id": "chain_clip_004__synth_palm_spin_ccw",
+      "file": "chain_clip_004__synth_palm_spin_ccw.npz",
+      "frames": 900,
+      "kind": "cradle_chain",
+      "sha256": "ad1a5c6f7344836b6675192d790e8689147a1bf5186dd0fb96decfcf88cbf34c"
+    },
+    {
+      "clip_id": "chain_clip_006__synth_palm_spin_cw_med",
+      "file": "chain_clip_006__synth_palm_spin_cw_med.npz",
+      "frames": 900,
+      "kind": "cradle_chain",
+      "sha256": "ed5b5a2d0484b6fdaeb04a3ca7e9dd7d33f2a8a862686f967e2273880fe52216"
+    },
+    {
+      "clip_id": "chain_clip_007__synth_palm_spin_ccw_med",
+      "file": "chain_clip_007__synth_palm_spin_ccw_med.npz",
+      "frames": 853,
+      "kind": "cradle_chain",
+      "sha256": "76571cacf45b6533d60038e635e6b8d0ab26579710b7bc3f9b572ce7e16ec40e"
+    },
+    {
+      "clip_id": "chain_clip_007__synth_palm_spin_cw_med",
+      "file": "chain_clip_007__synth_palm_spin_cw_med.npz",
+      "frames": 900,
+      "kind": "cradle_chain",
+      "sha256": "f2346829f9b5dc8a13db305825b52dc41835cc559f0217da883796ae7bf79734"
+    },
+    {
+      "clip_id": "chain_clip_001__clip_004",
+      "file": "chain_clip_001__clip_004.npz",
+      "frames": 900,
+      "kind": "cradle_chain",
+      "sha256": "9c53203e3bab0eaa98e93389a246ef9d93f662326183c2110744993bbc4caf20"
+    },
+    {
+      "clip_id": "chain_clip_004__clip_006",
+      "file": "chain_clip_004__clip_006.npz",
+      "frames": 900,
+      "kind": "cradle_chain",
+      "sha256": "4856bafddefbc1a8daa6f3f1e0a3e6dab906b1a1862c37609a2bbd926c353e7b"
+    },
+    {
+      "clip_id": "chain_clip_006__clip_007",
+      "file": "chain_clip_006__clip_007.npz",
+      "frames": 900,
+      "kind": "cradle_chain",
+      "sha256": "0cd4e749edd2f55646cdb119460f5432f09dcd3025d0ccca9ee43fb552b34058"
+    }
+  ]
+}

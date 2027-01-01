@@ -1,0 +1,177 @@
+{
+  "schema": "allex_pen_clips:1",
+  "frame_dt": 0.02,
+  "frame": "R_Palm_Link",
+  "quaternion_order": "wxyz",
+  "clip_count": 24,
+  "clips": [
+    {
+      "clip_id": "chain_synth_palm_spin_ccw_fast_u__synth_palm_spin_cw",
+      "file": "chain_synth_palm_spin_ccw_fast_u__synth_palm_spin_cw.npz",
+      "frames": 769,
+      "kind": "cradle_chain",
+      "sha256": "b2cf61447860351d7f8cb4413af724419f7d66ea334b0be383c0f4e916c3f453"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw__synth_palm_spin_ccw_fast_u",
+      "file": "chain_synth_palm_spin_cw__synth_palm_spin_ccw_fast_u.npz",
+      "frames": 628,
+      "kind": "cradle_chain",
+      "sha256": "ae0ab91ceafd6218d118d2f140d5c3edcb63fce82b8c7e4bf005f0a7e1b48c7e"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_ccw_fast_u__synth_palm_spin_cw_mid",
+      "file": "chain_synth_palm_spin_ccw_fast_u__synth_palm_spin_cw_mid.npz",
+      "frames": 750,
+      "kind": "cradle_chain",
+      "sha256": "52189fa7bc8ca22f4ebf3826d451ac8472c257f6c8d3e9166f7e8686ba2bbe16"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw_mid__synth_palm_spin_ccw_fast_u",
+      "file": "chain_synth_palm_spin_cw_mid__synth_palm_spin_ccw_fast_u.npz",
+      "frames": 597,
+      "kind": "cradle_chain",
+      "sha256": "348209afb0a4b2e6ae86a8e6d1d73404cb72a8684c991b7e775be36335a6b03f"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_ccw_fast_u__synth_palm_spin_ccw_med_u",
+      "file": "chain_synth_palm_spin_ccw_fast_u__synth_palm_spin_ccw_med_u.npz",
+      "frames": 588,
+      "kind": "cradle_chain",
+      "sha256": "807199ec45a1621aac11a5a3652822b74655882dad1283e22efc9af8776d85a8"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw__synth_palm_spin_cw_med",
+      "file": "chain_synth_palm_spin_cw__synth_palm_spin_cw_med.npz",
+      "frames": 733,
+      "kind": "cradle_chain",
+      "sha256": "40699901a9a8e994f108d7c2be40b2cdfe407a7493a51530ea0950f43b126626"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_ccw_mid__synth_palm_spin_cw_mid",
+      "file": "chain_synth_palm_spin_ccw_mid__synth_palm_spin_cw_mid.npz",
+      "frames": 829,
+      "kind": "cradle_chain",
+      "sha256": "4b2d16ea9e13e2a28dcaac39f4bff1e7d2971b8102f04a775fc538ca89bf5472"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw_mid__synth_palm_spin_ccw_mid",
+      "file": "chain_synth_palm_spin_cw_mid__synth_palm_spin_ccw_mid.npz",
+      "frames": 653,
+      "kind": "cradle_chain",
+      "sha256": "ffc2ac4b00beff34b4112451bcd18b04a6f64ac350ab529549d3eee838dc4317"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_ccw_mid__synth_palm_spin_cw_med",
+      "file": "chain_synth_palm_spin_ccw_mid__synth_palm_spin_cw_med.npz",
+      "frames": 791,
+      "kind": "cradle_chain",
+      "sha256": "103bb82293d11bb3fa880a415521c336bd4fa2fc15c49742b4675d0ef04f2629"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw_med__synth_palm_spin_ccw_mid",
+      "file": "chain_synth_palm_spin_cw_med__synth_palm_spin_ccw_mid.npz",
+      "frames": 579,
+      "kind": "cradle_chain",
+      "sha256": "e610a9d239e3dd34b2c9979fce1792d5441ccbda1fa91a9293d855d1e1ad1b2c"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_ccw_mid__synth_palm_spin_ccw_slow",
+      "file": "chain_synth_palm_spin_ccw_mid__synth_palm_spin_ccw_slow.npz",
+      "frames": 842,
+      "kind": "cradle_chain",
+      "sha256": "5006ef1900eec5616c8b12bde5240fecb07f7ee11b365266c3606f68a4d80401"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw_mid__synth_palm_spin_cw_slow",
+      "file": "chain_synth_palm_spin_cw_mid__synth_palm_spin_cw_slow.npz",
+      "frames": 686,
+      "kind": "cradle_chain",
+      "sha256": "fd495608994a126a23d516e9bd3f8f3a7b5cab92b24e9d8c539a6ec0e9d528de"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_ccw_med_u__synth_palm_spin_cw_med",
+      "file": "chain_synth_palm_spin_ccw_med_u__synth_palm_spin_cw_med.npz",
+      "frames": 757,
+      "kind": "cradle_chain",
+      "sha256": "c6c25ebf368bc57feb41894903fb17b77c91c0a1c522cd6bdcf6c754888462c3"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw_med__synth_palm_spin_ccw_med_u",
+      "file": "chain_synth_palm_spin_cw_med__synth_palm_spin_ccw_med_u.npz",
+      "frames": 504,
+      "kind": "cradle_chain",
+      "sha256": "0af1bccba141bb0be9c8ce88c11228674663d9e7fff5d953a7cf4fcb448a4076"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_ccw_med_u__synth_palm_spin_cw_slow",
+      "file": "chain_synth_palm_spin_ccw_med_u__synth_palm_spin_cw_slow.npz",
+      "frames": 741,
+      "kind": "cradle_chain",
+      "sha256": "f5b0c10cae25959ae2425ed096d08e3f483658fce4d40d4cecb1ccfa99cac8c5"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw_slow__synth_palm_spin_ccw_med_u",
+      "file": "chain_synth_palm_spin_cw_slow__synth_palm_spin_ccw_med_u.npz",
+      "frames": 637,
+      "kind": "cradle_chain",
+      "sha256": "23f2607d4f73f86a41ab64f83af6369f1f10a36f4ac509985de978ea34089269"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_ccw_med_u__synth_palm_spin_ccw_fast_u",
+      "file": "chain_synth_palm_spin_ccw_med_u__synth_palm_spin_ccw_fast_u.npz",
+      "frames": 652,
+      "kind": "cradle_chain",
+      "sha256": "538ee658fddf816be63aacc4b38bf64868f451a92cc93fe251d73682765119d4"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw_med__synth_palm_spin_cw",
+      "file": "chain_synth_palm_spin_cw_med__synth_palm_spin_cw.npz",
+      "frames": 685,
+      "kind": "cradle_chain",
+      "sha256": "4e7c569f00eccfc497579afcf19a2323898d3d5d022e62cd29bf770bc6f954ff"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_ccw_slow__synth_palm_spin_cw_slow",
+      "file": "chain_synth_palm_spin_ccw_slow__synth_palm_spin_cw_slow.npz",
+      "frames": 715,
+      "kind": "cradle_chain",
+      "sha256": "bcccb058b827e4b8df31c013498dcccf615cc80462e9be1599cfa5832392b26a"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw_slow__synth_palm_spin_ccw_slow",
+      "file": "chain_synth_palm_spin_cw_slow__synth_palm_spin_ccw_slow.npz",
+      "frames": 812,
+      "kind": "cradle_chain",
+      "sha256": "c5c7064a5c23691d11748f46c723af7b0a40e11125e3e37ad1c9b87bd3295af4"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_ccw_slow__synth_palm_spin_cw",
+      "file": "chain_synth_palm_spin_ccw_slow__synth_palm_spin_cw.npz",
+      "frames": 788,
+      "kind": "cradle_chain",
+      "sha256": "8084037badba862858a1f7c31fbd47d2fda8282661a61c509853a9e9d6c771d0"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw__synth_palm_spin_ccw_slow",
+      "file": "chain_synth_palm_spin_cw__synth_palm_spin_ccw_slow.npz",
+      "frames": 784,
+      "kind": "cradle_chain",
+      "sha256": "6fa0d53559533fa44f4b1fc196d49120e4cf3cd976ddb085ffde846d1264c98d"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_ccw_slow__synth_palm_spin_ccw_mid",
+      "file": "chain_synth_palm_spin_ccw_slow__synth_palm_spin_ccw_mid.npz",
+      "frames": 682,
+      "kind": "cradle_chain",
+      "sha256": "fd86b25d4c7fcc65e6ee8b421a061724ff69d976009031ef66a972262fcd6ca2"
+    },
+    {
+      "clip_id": "chain_synth_palm_spin_cw_slow__synth_palm_spin_cw_mid",
+      "file": "chain_synth_palm_spin_cw_slow__synth_palm_spin_cw_mid.npz",
+      "frames": 799,
+      "kind": "cradle_chain",
+      "sha256": "70fb5096ff5f6ef3c9fabd89a0af1f2b97eb858c85ead47e42c1ae7ca7e162db"
+    }
+  ]
+}

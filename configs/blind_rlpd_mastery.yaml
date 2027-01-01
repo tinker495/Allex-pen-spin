@@ -1,0 +1,62 @@
+# The mastery run that produces the final Blind policy. It continues the 50/50 foundation run of
+# blind_rlpd.yaml for 20M more steps, mostly on online experience.
+kind: flashsac
+name: blind_rlpd_mastery
+description: "+20M fine-tune of the 50/50 RLPD foundation (full init_params warm start), CVaR (0.5/0.30), 85/15 online/DAgger (512x2)"
+
+task: blind_cradle_hub
+backend: mjlab
+device: cuda:0
+jax_arrays: true
+reuse_for_eval: true
+share_actor_obs: false
+
+actor_blocks: [512, 512]
+critic_blocks: [512, 512]
+activation: relu
+compute_dtype: bfloat16
+n_atoms: 101
+
+steps: 20000000
+workers: 2048
+batch_size: 4096
+train_freq: 2048
+gradient_steps: 16
+max_updates_per_chunk: 32
+buffer_size: 500000
+memory_backend: gpu
+learning_starts: 51200
+
+# Actor, critic, target critic, entropy temperature and reward normalizer come from the final checkpoint of
+# the foundation run. Optimizer state, replay buffer and the LR schedule start fresh.
+init_params: runs/blind_rlpd_stage1
+offline_data: data/rlpd/blind_dagger.npz
+offline_ratio: 0.15
+actor_warmup_updates: 256
+
+optimizer: adam
+optimizer_eps: 1.0e-8
+learning_rate: 0.00006
+learning_rate_end: 0.000015
+gamma: 0.99
+n_step: 3
+target_network_update_tau: 0.01
+reward_normalization: true
+normalized_G_max: 5.0
+# The temperature of the checkpoint replaces this initial value (the run that trained the final policy recorded auto_0.003).
+ent_coef: auto_0.002
+sigma_target: 0.15
+actor_update_period: 2
+actor_cvar_alpha: 0.5
+actor_cvar_weight: 0.30
+actor_noise_zeta_mu: 1.0
+actor_noise_zeta_max: 50
+use_checkpointing: false
+
+eval_num: 6
+eval_eps: null  # One episode per worker
+save_eval_checkpoint: true
+log_interval: 102400
+experiment_name: allex_blind_rlpd
+out: runs/blind_rlpd
+seed: 0

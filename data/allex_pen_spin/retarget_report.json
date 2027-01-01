@@ -1,0 +1,844 @@
+{
+  "schema": "allex_retarget_report:1",
+  "config": {
+    "bone_direction_scale": 0.25,
+    "thumb_tip_scale_m": 0.015,
+    "joint_rest_scale": 2.5,
+    "offset_scale_m": 0.01,
+    "offset_contact_m": 0.0155,
+    "offset_ambiguous_m": 0.006,
+    "offset_fade_m": [
+      0.02,
+      0.035
+    ],
+    "contact_scale_m": 0.003,
+    "penetration_scale_m": 0.0004,
+    "self_penetration_scale_m": 0.0008,
+    "pen_offset_scale_m": 0.006,
+    "pen_rotation_scale": 0.12,
+    "joint_velocity_scale": 0.12,
+    "joint_acceleration_scale": 0.015,
+    "pen_velocity_scale_m": 0.0025,
+    "pen_acceleration_scale_m": 0.0005,
+    "pen_rotation_velocity_scale": 0.05,
+    "pen_rotation_acceleration_scale": 0.012,
+    "contact_near_m": 0.014,
+    "contact_far_m": 0.022,
+    "query_range_m": 0.03,
+    "raw_smoothing_frames": 1.5,
+    "speed_limit_fraction": 0.9,
+    "first_frame_iterations": 60,
+    "frame_iterations": 3,
+    "selection_iterations": 6,
+    "trajectory_iterations": 25,
+    "polish_offset_scale_m": 0.04,
+    "polish_penetration_scale_m": 0.0002,
+    "polish_self_penetration_scale_m": 0.0004,
+    "polish_iterations": 15
+  },
+  "summary": {
+    "clips": 10,
+    "frames": 6702,
+    "phalanx_direction_error_deg_mean": 7.239905229335902,
+    "pen_correction_mm_mean": 8.690405411704125,
+    "pen_correction_mm_max": 31.534920115526763,
+    "pen_axis_correction_deg_mean": 5.900368122474929,
+    "pen_penetration_mm_worst_p99": 0.38036900173224697,
+    "pen_penetration_mm_max": 2.259854192958978,
+    "hand_self_penetration_mm_max": 1.0063357127630248,
+    "human_contacts_reproduced": 0.7723435007611092,
+    "contact_side_agreement": 0.8745300336990197,
+    "contact_side_agreement_thumb": 0.7547916306254305,
+    "contact_shift_along_pen_mm_median": 2.105380529035611,
+    "frames_with_contact": 0.9940316323485526,
+    "frames_with_two_or_more_links": 0.8227394807520143,
+    "joint_speed_rad_s_worst_p99": 3.132132053375244,
+    "joint_speed_rad_s_max": 7.80544900894165,
+    "joint_speed_max_fraction_of_limit": 0.9756811261177063,
+    "linear_coupling_fingertip_error_mm": 1.2854259935387808,
+    "open_loop_median_survival_s": 0.65,
+    "open_loop_survived_2s": 0.08060144927536231
+  },
+  "clips": {
+    "clip_001": {
+      "frames": 471,
+      "duration_s": 9.42,
+      "phalanx_direction_error_deg": {
+        "mean": 7.073724485901151,
+        "p95": 19.489967386406217
+      },
+      "pen_correction_mm": {
+        "mean": 8.962661940969634,
+        "max": 21.055048174420353
+      },
+      "pen_axis_correction_deg": {
+        "mean": 6.87786274418268,
+        "max": 24.423856991647735
+      },
+      "pen_penetration_mm": {
+        "p99": 0.1247723308635834,
+        "max": 0.514958284610124
+      },
+      "hand_self_penetration_mm": {
+        "p99": 0.2597492620247342,
+        "max": 0.3011128060267344
+      },
+      "human_contacts_reproduced": 0.830316742081448,
+      "contact_side_agreement": 0.896551724137931,
+      "contact_side_agreement_by_finger": {
+        "Thumb": 0.8571428571428571,
+        "Index": 0.8496732026143791,
+        "Middle": 1.0,
+        "Ring": 0.9304029304029304,
+        "Little": 0.8865979381443299
+      },
+      "contact_shift_along_pen_mm": {
+        "median": 2.2727227337409546,
+        "p90": 5.895371406749117
+      },
+      "frames_with_contact": 1.0,
+      "frames_with_two_or_more_links": 0.9299363057324841,
+      "pen_axis_travel_rev": 2.100601380710512,
+      "pen_peak_speed_rad_s": 8.865341461308336,
+      "joint_speed_rad_s": {
+        "p99": 2.257176399230957,
+        "max": 7.294816017150879
+      },
+      "joint_speed_max_fraction_of_limit": 0.9118520021438599,
+      "joint_acceleration_max_rad_s2": 286.5898742675781,
+      "linear_coupling_fingertip_error_mm": 1.285389754016312,
+      "alignment": {
+        "scale": 1.0,
+        "knuckle_width_ratio_allex_to_human": 1.0379864852586416,
+        "knuckle_best_fit_scale": 1.0197924068906619,
+        "knuckle_residual_mm": 4.898904481792356,
+        "translation_m": [
+          -0.014397700943261767,
+          0.01595196586823625,
+          0.028986528118105377
+        ]
+      },
+      "open_loop_replay": {
+        "starts": 15,
+        "horizon_s": 2.0,
+        "median_survival_s": 1.1,
+        "mean_survival_s": 1.1173333333333335,
+        "survived_horizon": 0.13333333333333333,
+        "joint_tracking_error_deg": {
+          "mean": 0.33229265988277557,
+          "p99": 2.6178765077433876
+        },
+        "mean_mechanical_power_w": 0.6944298672395097,
+        "mean_normalized_torque_sq": 0.03654051094252086
+      },
+      "cost": {
+        "initial": 28160.716518748275,
+        "final": 15084.167505915026,
+        "iterations": 25
+      },
+      "seconds": 44.04284202100007
+    },
+    "clip_002": {
+      "frames": 880,
+      "duration_s": 17.6,
+      "phalanx_direction_error_deg": {
+        "mean": 7.342855536842542,
+        "p95": 21.034696498311927
+      },
+      "pen_correction_mm": {
+        "mean": 7.360644208966613,
+        "max": 18.397377875112333
+      },
+      "pen_axis_correction_deg": {
+        "mean": 5.191578135396631,
+        "max": 22.94922977494888
+      },
+      "pen_penetration_mm": {
+        "p99": 0.06567337416845756,
+        "max": 0.9750991112859286
+      },
+      "hand_self_penetration_mm": {
+        "p99": 0.09559519147000373,
+        "max": 0.20995078934347516
+      },
+      "human_contacts_reproduced": 0.7713774597495527,
+      "contact_side_agreement": 0.929282346778418,
+      "contact_side_agreement_by_finger": {
+        "Thumb": 0.7163120567375887,
+        "Index": 0.9452054794520548,
+        "Middle": 0.9974093264248705,
+        "Ring": 0.9083850931677019,
+        "Little": 0.9597855227882037
+      },
+      "contact_shift_along_pen_mm": {
+        "median": 1.6755009262229055,
+        "p90": 5.392946193953755
+      },
+      "frames_with_contact": 0.9965909090909091,
+      "frames_with_two_or_more_links": 0.803409090909091,
+      "pen_axis_travel_rev": 4.49569699508324,
+      "pen_peak_speed_rad_s": 9.095082883339268,
+      "joint_speed_rad_s": {
+        "p99": 2.469665765762329,
+        "max": 7.432896137237549
+      },
+      "joint_speed_max_fraction_of_limit": 0.9291120171546936,
+      "joint_acceleration_max_rad_s2": 204.68385314941406,
+      "linear_coupling_fingertip_error_mm": 1.2854259011348708,
+      "alignment": {
+        "scale": 1.0,
+        "knuckle_width_ratio_allex_to_human": 1.0380081652733968,
+        "knuckle_best_fit_scale": 1.01981363330792,
+        "knuckle_residual_mm": 4.898904489249904,
+        "translation_m": [
+          -0.014398119998844527,
+          0.015951641106490687,
+          0.028985747867606264
+        ]
+      },
+      "open_loop_replay": {
+        "starts": 32,
+        "horizon_s": 2.0,
+        "median_survival_s": 0.64,
+        "mean_survival_s": 0.8306250000000001,
+        "survived_horizon": 0.125,
+        "joint_tracking_error_deg": {
+          "mean": 0.39307001246359585,
+          "p99": 2.1394511494993504
+        },
+        "mean_mechanical_power_w": 0.7701986165661722,
+        "mean_normalized_torque_sq": 0.053385587359419305
+      },
+      "cost": {
+        "initial": 86528.07704341103,
+        "final": 29242.7606834489,
+        "iterations": 23
+      },
+      "seconds": 53.777079032000074
+    },
+    "clip_004": {
+      "frames": 675,
+      "duration_s": 13.5,
+      "phalanx_direction_error_deg": {
+        "mean": 7.210005779282249,
+        "p95": 18.44115258073039
+      },
+      "pen_correction_mm": {
+        "mean": 9.357877072628636,
+        "max": 22.5703221873954
+      },
+      "pen_axis_correction_deg": {
+        "mean": 4.959495884720956,
+        "max": 24.3574615292019
+      },
+      "pen_penetration_mm": {
+        "p99": 0.2881036886367711,
+        "max": 0.7517515993405665
+      },
+      "hand_self_penetration_mm": {
+        "p99": 0.18375148820803108,
+        "max": 0.4389337523021544
+      },
+      "human_contacts_reproduced": 0.7661250615460364,
+      "contact_side_agreement": 0.9039017341040463,
+      "contact_side_agreement_by_finger": {
+        "Thumb": 0.9411764705882353,
+        "Index": 0.9874476987447699,
+        "Middle": 0.8267716535433071,
+        "Ring": 0.8728323699421965,
+        "Little": 0.9556962025316456
+      },
+      "contact_shift_along_pen_mm": {
+        "median": 2.7152733271230116,
+        "p90": 6.707778451135442
+      },
+      "frames_with_contact": 1.0,
+      "frames_with_two_or_more_links": 0.8237037037037037,
+      "pen_axis_travel_rev": 4.14517006214011,
+      "pen_peak_speed_rad_s": 8.913167794981424,
+      "joint_speed_rad_s": {
+        "p99": 2.7956111431121826,
+        "max": 7.32940149307251
+      },
+      "joint_speed_max_fraction_of_limit": 0.9161751866340637,
+      "joint_acceleration_max_rad_s2": 298.4591064453125,
+      "linear_coupling_fingertip_error_mm": 1.2854259935387808,
+      "alignment": {
+        "scale": 1.0,
+        "knuckle_width_ratio_allex_to_human": 1.0380217835429286,
+        "knuckle_best_fit_scale": 1.0198267573135893,
+        "knuckle_residual_mm": 4.898914006107678,
+        "translation_m": [
+          -0.014398259944093918,
+          0.015951773804343903,
+          0.028985022118293756
+        ]
+      },
+      "open_loop_replay": {
+        "starts": 23,
+        "horizon_s": 2.0,
+        "median_survival_s": 0.84,
+        "mean_survival_s": 0.98,
+        "survived_horizon": 0.17391304347826086,
+        "joint_tracking_error_deg": {
+          "mean": 0.46244396053844994,
+          "p99": 2.614436423580224
+        },
+        "mean_mechanical_power_w": 1.0338752352675475,
+        "mean_normalized_torque_sq": 0.05479985821184638
+      },
+      "cost": {
+        "initial": 39637.07373352789,
+        "final": 22528.649774419846,
+        "iterations": 25
+      },
+      "seconds": 43.59457881299977
+    },
+    "clip_005": {
+      "frames": 645,
+      "duration_s": 12.9,
+      "phalanx_direction_error_deg": {
+        "mean": 8.15975525105919,
+        "p95": 22.528569530825962
+      },
+      "pen_correction_mm": {
+        "mean": 10.646716052024688,
+        "max": 26.716480128355464
+      },
+      "pen_axis_correction_deg": {
+        "mean": 6.497393776989035,
+        "max": 23.19918746486212
+      },
+      "pen_penetration_mm": {
+        "p99": 0.15647172063854864,
+        "max": 2.259854192958978
+      },
+      "hand_self_penetration_mm": {
+        "p99": 0.38402239942355654,
+        "max": 0.8905922819884358
+      },
+      "human_contacts_reproduced": 0.7071428571428572,
+      "contact_side_agreement": 0.7873754152823921,
+      "contact_side_agreement_by_finger": {
+        "Thumb": 0.8561643835616438,
+        "Index": 0.7603550295857988,
+        "Middle": 1.0,
+        "Ring": 0.7847533632286996,
+        "Little": 0.6303030303030303
+      },
+      "contact_shift_along_pen_mm": {
+        "median": 2.2870522200492216,
+        "p90": 8.541013230749366
+      },
+      "frames_with_contact": 0.9674418604651163,
+      "frames_with_two_or_more_links": 0.813953488372093,
+      "pen_axis_travel_rev": 3.953415155694467,
+      "pen_peak_speed_rad_s": 13.025678243419758,
+      "joint_speed_rad_s": {
+        "p99": 2.9456403255462646,
+        "max": 7.80544900894165
+      },
+      "joint_speed_max_fraction_of_limit": 0.9756811261177063,
+      "joint_acceleration_max_rad_s2": 284.21685791015625,
+      "linear_coupling_fingertip_error_mm": 1.2854207277642387,
+      "alignment": {
+        "scale": 1.0,
+        "knuckle_width_ratio_allex_to_human": 1.0381317654350106,
+        "knuckle_best_fit_scale": 1.0199319396913937,
+        "knuckle_residual_mm": 4.899053599878767,
+        "translation_m": [
+          -0.01440137797306808,
+          0.01595132496755934,
+          0.028984890889825136
+        ]
+      },
+      "open_loop_replay": {
+        "starts": 22,
+        "horizon_s": 2.0,
+        "median_survival_s": 0.43,
+        "mean_survival_s": 0.6418181818181817,
+        "survived_horizon": 0.0,
+        "joint_tracking_error_deg": {
+          "mean": 0.5051055248057768,
+          "p99": 2.986999777348051
+        },
+        "mean_mechanical_power_w": 1.409555736815603,
+        "mean_normalized_torque_sq": 0.09251597643218738
+      },
+      "cost": {
+        "initial": 97651.22392470302,
+        "final": 33397.861631441294,
+        "iterations": 25
+      },
+      "seconds": 41.7385759849999
+    },
+    "clip_006": {
+      "frames": 703,
+      "duration_s": 14.06,
+      "phalanx_direction_error_deg": {
+        "mean": 7.027857198686296,
+        "p95": 18.939085316129336
+      },
+      "pen_correction_mm": {
+        "mean": 9.191333425478128,
+        "max": 21.24897238171015
+      },
+      "pen_axis_correction_deg": {
+        "mean": 4.889589644259615,
+        "max": 17.17021717316276
+      },
+      "pen_penetration_mm": {
+        "p99": 0.060687592880820686,
+        "max": 0.7649996565901792
+      },
+      "hand_self_penetration_mm": {
+        "p99": 0.14950600715712728,
+        "max": 0.2503700208851141
+      },
+      "human_contacts_reproduced": 0.7761658031088083,
+      "contact_side_agreement": 0.8751091703056768,
+      "contact_side_agreement_by_finger": {
+        "Thumb": 0.5675675675675675,
+        "Index": 0.9868421052631579,
+        "Middle": 0.9559471365638766,
+        "Ring": 1.0,
+        "Little": 0.7631578947368421
+      },
+      "contact_shift_along_pen_mm": {
+        "median": 2.2724491135368736,
+        "p90": 7.011819614471208
+      },
+      "frames_with_contact": 1.0,
+      "frames_with_two_or_more_links": 0.8364153627311522,
+      "pen_axis_travel_rev": 3.8961794768806954,
+      "pen_peak_speed_rad_s": 9.116192004983539,
+      "joint_speed_rad_s": {
+        "p99": 2.4502313137054443,
+        "max": 7.275521755218506
+      },
+      "joint_speed_max_fraction_of_limit": 0.9094402194023132,
+      "joint_acceleration_max_rad_s2": 260.8606262207031,
+      "linear_coupling_fingertip_error_mm": 1.2854251021893415,
+      "alignment": {
+        "scale": 1.0,
+        "knuckle_width_ratio_allex_to_human": 1.0380506288410563,
+        "knuckle_best_fit_scale": 1.0198556409414425,
+        "knuckle_residual_mm": 4.898885409432076,
+        "translation_m": [
+          -0.014398970590839399,
+          0.015950389226369408,
+          0.02898496414265734
+        ]
+      },
+      "open_loop_replay": {
+        "starts": 25,
+        "horizon_s": 2.0,
+        "median_survival_s": 0.7000000000000001,
+        "mean_survival_s": 0.8231999999999999,
+        "survived_horizon": 0.16,
+        "joint_tracking_error_deg": {
+          "mean": 0.3954084482207563,
+          "p99": 2.2271811655015576
+        },
+        "mean_mechanical_power_w": 0.8674519391820442,
+        "mean_normalized_torque_sq": 0.045038811427279224
+      },
+      "cost": {
+        "initial": 35079.321868514744,
+        "final": 22132.46570811551,
+        "iterations": 17
+      },
+      "seconds": 52.19228844700001
+    },
+    "clip_007": {
+      "frames": 643,
+      "duration_s": 12.86,
+      "phalanx_direction_error_deg": {
+        "mean": 7.430910292500718,
+        "p95": 20.178270434308136
+      },
+      "pen_correction_mm": {
+        "mean": 8.144432354758923,
+        "max": 31.534920115526763
+      },
+      "pen_axis_correction_deg": {
+        "mean": 7.049352188983125,
+        "max": 49.11819263321135
+      },
+      "pen_penetration_mm": {
+        "p99": 0.18489836504247567,
+        "max": 1.621614595079341
+      },
+      "hand_self_penetration_mm": {
+        "p99": 0.302419789485726,
+        "max": 0.6686759067079845
+      },
+      "human_contacts_reproduced": 0.7268220128904314,
+      "contact_side_agreement": 0.8968503937007875,
+      "contact_side_agreement_by_finger": {
+        "Thumb": 0.7142857142857143,
+        "Index": 0.9880952380952381,
+        "Middle": 0.8791469194312796,
+        "Ring": 1.0,
+        "Little": 0.83451536643026
+      },
+      "contact_shift_along_pen_mm": {
+        "median": 2.081275026593263,
+        "p90": 6.0828298927414295
+      },
+      "frames_with_contact": 0.9984447900466563,
+      "frames_with_two_or_more_links": 0.8180404354587869,
+      "pen_axis_travel_rev": 3.8983932892869246,
+      "pen_peak_speed_rad_s": 12.552831809192405,
+      "joint_speed_rad_s": {
+        "p99": 2.798168659210205,
+        "max": 7.801276683807373
+      },
+      "joint_speed_max_fraction_of_limit": 0.9751595854759216,
+      "joint_acceleration_max_rad_s2": 217.17434692382812,
+      "linear_coupling_fingertip_error_mm": 1.2853696850862024,
+      "alignment": {
+        "scale": 1.0,
+        "knuckle_width_ratio_allex_to_human": 1.0380327880548659,
+        "knuckle_best_fit_scale": 1.0198369544760588,
+        "knuckle_residual_mm": 4.898961848461162,
+        "translation_m": [
+          -0.014398420730644592,
+          0.015951564963731176,
+          0.02898600844473994
+        ]
+      },
+      "open_loop_replay": {
+        "starts": 22,
+        "horizon_s": 2.0,
+        "median_survival_s": 0.71,
+        "mean_survival_s": 0.741818181818182,
+        "survived_horizon": 0.0,
+        "joint_tracking_error_deg": {
+          "mean": 0.49582223140596565,
+          "p99": 3.242180381512684
+        },
+        "mean_mechanical_power_w": 1.3923659855702017,
+        "mean_normalized_torque_sq": 0.06009503442801446
+      },
+      "cost": {
+        "initial": 58772.82482985681,
+        "final": 25886.559293203656,
+        "iterations": 25
+      },
+      "seconds": 54.61088661299982
+    },
+    "clip_008": {
+      "frames": 666,
+      "duration_s": 13.32,
+      "phalanx_direction_error_deg": {
+        "mean": 6.6072333029384085,
+        "p95": 16.82209719817649
+      },
+      "pen_correction_mm": {
+        "mean": 8.347019027182245,
+        "max": 26.225057191804368
+      },
+      "pen_axis_correction_deg": {
+        "mean": 4.9378169293769645,
+        "max": 15.036655484153338
+      },
+      "pen_penetration_mm": {
+        "p99": 0.16549021747591405,
+        "max": 0.8909143497753207
+      },
+      "hand_self_penetration_mm": {
+        "p99": 0.14820752997339484,
+        "max": 0.19590861862342987
+      },
+      "human_contacts_reproduced": 0.795490298898794,
+      "contact_side_agreement": 0.9049773755656109,
+      "contact_side_agreement_by_finger": {
+        "Thumb": 0.8333333333333334,
+        "Index": 0.9974874371859297,
+        "Middle": 0.9757281553398058,
+        "Ring": 0.7071005917159763,
+        "Little": 0.9891304347826086
+      },
+      "contact_shift_along_pen_mm": {
+        "median": 1.656633807125209,
+        "p90": 6.241389299839874
+      },
+      "frames_with_contact": 1.0,
+      "frames_with_two_or_more_links": 0.8138138138138138,
+      "pen_axis_travel_rev": 4.095761671875739,
+      "pen_peak_speed_rad_s": 10.845456633889967,
+      "joint_speed_rad_s": {
+        "p99": 2.59291934967041,
+        "max": 7.3797407150268555
+      },
+      "joint_speed_max_fraction_of_limit": 0.9224675893783569,
+      "joint_acceleration_max_rad_s2": 221.7900848388672,
+      "linear_coupling_fingertip_error_mm": 1.2853927102904663,
+      "alignment": {
+        "scale": 1.0,
+        "knuckle_width_ratio_allex_to_human": 1.0380258821460882,
+        "knuckle_best_fit_scale": 1.0198313487685566,
+        "knuckle_residual_mm": 4.898896495796019,
+        "translation_m": [
+          -0.014398331572390476,
+          0.015950895280153237,
+          0.028985446082880346
+        ]
+      },
+      "open_loop_replay": {
+        "starts": 23,
+        "horizon_s": 2.0,
+        "median_survival_s": 0.5,
+        "mean_survival_s": 0.6043478260869566,
+        "survived_horizon": 0.0,
+        "joint_tracking_error_deg": {
+          "mean": 0.48521253769922396,
+          "p99": 2.9317517594140274
+        },
+        "mean_mechanical_power_w": 1.069257731161355,
+        "mean_normalized_torque_sq": 0.060115954257240346
+      },
+      "cost": {
+        "initial": 43980.54806879061,
+        "final": 20620.250083618914,
+        "iterations": 25
+      },
+      "seconds": 55.4216483160003
+    },
+    "clip_009": {
+      "frames": 673,
+      "duration_s": 13.46,
+      "phalanx_direction_error_deg": {
+        "mean": 7.1750513185746465,
+        "p95": 18.08948857153863
+      },
+      "pen_correction_mm": {
+        "mean": 7.424603315266626,
+        "max": 31.40303143833549
+      },
+      "pen_axis_correction_deg": {
+        "mean": 6.468896542564202,
+        "max": 37.103161806916745
+      },
+      "pen_penetration_mm": {
+        "p99": 0.0862371748951863,
+        "max": 1.708898519242131
+      },
+      "hand_self_penetration_mm": {
+        "p99": 0.1286263942486387,
+        "max": 0.19483328104840816
+      },
+      "human_contacts_reproduced": 0.7742523705324581,
+      "contact_side_agreement": 0.8839116719242902,
+      "contact_side_agreement_by_finger": {
+        "Thumb": 0.7590361445783133,
+        "Index": 0.9916897506925207,
+        "Middle": 1.0,
+        "Ring": 0.9141221374045801,
+        "Little": 0.6386292834890965
+      },
+      "contact_shift_along_pen_mm": {
+        "median": 1.8300914777609691,
+        "p90": 4.8335045177452765
+      },
+      "frames_with_contact": 0.9985141158989599,
+      "frames_with_two_or_more_links": 0.8231797919762258,
+      "pen_axis_travel_rev": 4.021376677490328,
+      "pen_peak_speed_rad_s": 10.970287314490328,
+      "joint_speed_rad_s": {
+        "p99": 2.733295440673828,
+        "max": 7.643538951873779
+      },
+      "joint_speed_max_fraction_of_limit": 0.9554423689842224,
+      "joint_acceleration_max_rad_s2": 294.9649353027344,
+      "linear_coupling_fingertip_error_mm": 1.2849018051891246,
+      "alignment": {
+        "scale": 1.0,
+        "knuckle_width_ratio_allex_to_human": 1.038014821319593,
+        "knuckle_best_fit_scale": 1.0198209787647317,
+        "knuckle_residual_mm": 4.898849968396749,
+        "translation_m": [
+          -0.014398110813810875,
+          0.01595102141722517,
+          0.028984591096666783
+        ]
+      },
+      "open_loop_replay": {
+        "starts": 23,
+        "horizon_s": 2.0,
+        "median_survival_s": 0.66,
+        "mean_survival_s": 0.8200000000000002,
+        "survived_horizon": 0.13043478260869565,
+        "joint_tracking_error_deg": {
+          "mean": 0.4046716994256745,
+          "p99": 2.258291466933858
+        },
+        "mean_mechanical_power_w": 0.7846556970994056,
+        "mean_normalized_torque_sq": 0.044087129303379644
+      },
+      "cost": {
+        "initial": 42579.44202417601,
+        "final": 25173.041194041747,
+        "iterations": 25
+      },
+      "seconds": 42.83399258400004
+    },
+    "clip_010": {
+      "frames": 666,
+      "duration_s": 13.32,
+      "phalanx_direction_error_deg": {
+        "mean": 7.617103503365176,
+        "p95": 20.94098939061237
+      },
+      "pen_correction_mm": {
+        "mean": 9.868381826713884,
+        "max": 23.596238718966713
+      },
+      "pen_axis_correction_deg": {
+        "mean": 7.867077531696782,
+        "max": 29.873799588249202
+      },
+      "pen_penetration_mm": {
+        "p99": 0.38036900173224697,
+        "max": 0.9449949441544662
+      },
+      "hand_self_penetration_mm": {
+        "p99": 0.7595337498196996,
+        "max": 1.0063357127630248
+      },
+      "human_contacts_reproduced": 0.7768313458262351,
+      "contact_side_agreement": 0.7507507507507507,
+      "contact_side_agreement_by_finger": {
+        "Thumb": 0.43352601156069365,
+        "Index": 0.7372013651877133,
+        "Middle": 0.9938271604938271,
+        "Ring": 0.5522388059701493,
+        "Little": 0.983739837398374
+      },
+      "contact_shift_along_pen_mm": {
+        "median": 2.3867850497185685,
+        "p90": 9.428135122911886
+      },
+      "frames_with_contact": 0.978978978978979,
+      "frames_with_two_or_more_links": 0.7237237237237237,
+      "pen_axis_travel_rev": 3.974413242108486,
+      "pen_peak_speed_rad_s": 11.052347719729044,
+      "joint_speed_rad_s": {
+        "p99": 3.132132053375244,
+        "max": 7.320821285247803
+      },
+      "joint_speed_max_fraction_of_limit": 0.9151026606559753,
+      "joint_acceleration_max_rad_s2": 229.31517028808594,
+      "linear_coupling_fingertip_error_mm": 1.2854093158805349,
+      "alignment": {
+        "scale": 1.0,
+        "knuckle_width_ratio_allex_to_human": 1.038115808337366,
+        "knuckle_best_fit_scale": 1.0199186382539507,
+        "knuckle_residual_mm": 4.898959329530649,
+        "translation_m": [
+          -0.014400829313462035,
+          0.015949583423771816,
+          0.028984671765070573
+        ]
+      },
+      "open_loop_replay": {
+        "starts": 23,
+        "horizon_s": 2.0,
+        "median_survival_s": 0.3,
+        "mean_survival_s": 0.3791304347826088,
+        "survived_horizon": 0.0,
+        "joint_tracking_error_deg": {
+          "mean": 0.45378621141881964,
+          "p99": 2.691837491660611
+        },
+        "mean_mechanical_power_w": 1.1385246544632845,
+        "mean_normalized_torque_sq": 0.06254087749944696
+      },
+      "cost": {
+        "initial": 84338.80463182591,
+        "final": 32983.42194943654,
+        "iterations": 25
+      },
+      "seconds": 41.852250682999966
+    },
+    "clip_011": {
+      "frames": 680,
+      "duration_s": 13.6,
+      "phalanx_direction_error_deg": {
+        "mean": 6.731963124450424,
+        "p95": 15.559953245376008
+      },
+      "pen_correction_mm": {
+        "mean": 8.13827222276926,
+        "max": 17.854104944369695
+      },
+      "pen_axis_correction_deg": {
+        "mean": 4.920565110546824,
+        "max": 26.281371512293518
+      },
+      "pen_penetration_mm": {
+        "p99": 0.08867227818285406,
+        "max": 0.8389038398008418
+      },
+      "hand_self_penetration_mm": {
+        "p99": 0.07316529888478158,
+        "max": 0.203720164206886
+      },
+      "human_contacts_reproduced": 0.8115942028985508,
+      "contact_side_agreement": 0.9023545706371191,
+      "contact_side_agreement_by_finger": {
+        "Thumb": 0.917910447761194,
+        "Index": 0.9952941176470588,
+        "Middle": 0.9663299663299664,
+        "Ring": 0.9382352941176471,
+        "Little": 0.6088709677419355
+      },
+      "contact_shift_along_pen_mm": {
+        "median": 2.0544835486496473,
+        "p90": 6.452487519490677
+      },
+      "frames_with_contact": 1.0,
+      "frames_with_two_or_more_links": 0.8764705882352941,
+      "pen_axis_travel_rev": 3.773093206737394,
+      "pen_peak_speed_rad_s": 8.976000073411651,
+      "joint_speed_rad_s": {
+        "p99": 2.447450637817383,
+        "max": 7.374409198760986
+      },
+      "joint_speed_max_fraction_of_limit": 0.9218011498451233,
+      "joint_acceleration_max_rad_s2": 257.4046325683594,
+      "linear_coupling_fingertip_error_mm": 1.2854257097439834,
+      "alignment": {
+        "scale": 1.0,
+        "knuckle_width_ratio_allex_to_human": 1.0380561017291738,
+        "knuckle_best_fit_scale": 1.019861471141388,
+        "knuckle_residual_mm": 4.898888340754397,
+        "translation_m": [
+          -0.014398931219381265,
+          0.015949631469321355,
+          0.028985246409541317
+        ]
+      },
+      "open_loop_replay": {
+        "starts": 24,
+        "horizon_s": 2.0,
+        "median_survival_s": 0.5900000000000001,
+        "mean_survival_s": 0.7241666666666666,
+        "survived_horizon": 0.08333333333333333,
+        "joint_tracking_error_deg": {
+          "mean": 0.4530768807278556,
+          "p99": 2.598491126431259
+        },
+        "mean_mechanical_power_w": 0.9897533456148795,
+        "mean_normalized_torque_sq": 0.0497422957510273
+      },
+      "cost": {
+        "initial": 39051.448333832006,
+        "final": 20866.51008189771,
+        "iterations": 25
+      },
+      "seconds": 42.48513885099965
+    }
+  }
+}

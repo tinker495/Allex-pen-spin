@@ -1,0 +1,63 @@
+# Use the supplied nine-clip start archive for both the teacher and DAgger.
+kind: flashsac
+name: synth_mimic
+description: "Pure-Synth Mimic Teacher (warm-start from 15M Mimic, actor warmup 256, 2M)"
+
+task: mimic
+env_kwargs:
+  clip_names: palm_synth
+  start_states: data/allex_pen_spin_augmented/start_states_palm_synth.npz
+backend: mjlab
+device: cuda:0
+jax_arrays: true
+reuse_for_eval: true
+share_actor_obs: false
+
+actor_blocks: [256, 256]
+critic_blocks: [512, 512]
+activation: relu
+compute_dtype: bfloat16
+n_atoms: 101
+
+# 2M is the winning teacher: it passes the clips, the ready launch and the hub. A longer run overfits the clips and
+# fails the hub bridges.
+steps: 2000000
+workers: 2048
+batch_size: 4096
+train_freq: 2048
+gradient_steps: 16
+max_updates_per_chunk: 32
+buffer_size: 1500000
+memory_backend: gpu
+learning_starts: 51200
+
+init_params: runs/mimic
+actor_warmup_updates: 256
+
+optimizer: adam
+optimizer_eps: 1.0e-8
+learning_rate: 0.0002
+learning_rate_end: 0.00006
+# The winning teacher is the 2M snapshot of an 8M run, so the schedule keeps the length of 8M steps.
+lr_transition_steps: 62496
+gamma: 0.99
+n_step: 3
+target_network_update_tau: 0.01
+reward_normalization: true
+normalized_G_max: 5.0
+ent_coef: auto_0.01
+sigma_target: 0.15
+actor_update_period: 2
+actor_cvar_alpha: 0.5
+actor_cvar_weight: 0.25
+actor_noise_zeta_mu: 1.0
+actor_noise_zeta_max: 50
+use_checkpointing: false
+
+eval_num: 2
+eval_eps: null  # One episode per worker
+save_eval_checkpoint: true
+log_interval: 102400
+experiment_name: allex_synth_mimic
+out: runs/synth_mimic
+seed: 0

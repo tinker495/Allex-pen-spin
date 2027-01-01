@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "allex-pen-spin"
+version = "0.1.0"
+description = "ALLEX hand-only pen-spinning BeyondMimic environment across Gymnasium (MuJoCo), mjlab, and Isaac Lab for jax-baseline FlashSAC"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "gymnasium>=1.0",
+    "mujoco>=3.2",
+    "pyyaml>=6.0",
+]
+
+[project.entry-points."jaxbl.env_plugins"]
+allex_pen_spin = "allex_pen_spin.registration:register_all"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = '-ra --strict-markers -m "not slow"'
+markers = [
+    "slow: opt-in integration and expensive numerical tests",
+    "sim: tests requiring a simulator or backend runtime",
+    "mjlab: tests requiring mjlab and Warp",
+    "isaaclab: tests requiring Isaac Lab",
+    "gpu: tests requiring explicit GPU authorization (ALLEX_RUN_GPU=1)",
+    "render: tests requiring rendering or video encoding",
+    "training: tests performing actual learner updates",
+]

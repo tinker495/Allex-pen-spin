@@ -1,0 +1,54 @@
+# Mimic — MultiAxis 3D Nominal Tracking Teacher (Pure-Python jaxbl FlashSAC)
+# Target hardware: RTX 4080 SUPER (16 GiB) or better; set XLA_PYTHON_CLIENT_PREALLOCATE=false.
+kind: flashsac
+name: mimic
+description: "Mimic MultiAxis Teacher (256x2 Actor, 512x2 Critic, CVaR 0.5/0.25, Zeta 1s)"
+
+task: mimic
+backend: mjlab
+device: cuda:0
+jax_arrays: true
+reuse_for_eval: true
+share_actor_obs: false
+
+actor_blocks: [256, 256]
+critic_blocks: [512, 512]
+activation: relu
+compute_dtype: bfloat16
+n_atoms: 101
+
+steps: 15000000
+workers: 2048
+batch_size: 4096
+train_freq: 2048
+gradient_steps: 16
+max_updates_per_chunk: 32
+buffer_size: 1500000
+memory_backend: gpu
+learning_starts: 51200
+
+optimizer: adam
+optimizer_eps: 1.0e-8
+learning_rate: 0.0003
+learning_rate_end: 0.00015
+gamma: 0.99
+n_step: 3
+target_network_update_tau: 0.01
+reward_normalization: true
+normalized_G_max: 5.0
+ent_coef: auto_0.01
+sigma_target: 0.15
+actor_update_period: 2
+actor_cvar_alpha: 0.5
+actor_cvar_weight: 0.25
+actor_noise_zeta_mu: 1.0
+actor_noise_zeta_max: 50
+use_checkpointing: false
+
+eval_num: 15
+eval_eps: null  # One episode per worker
+save_eval_checkpoint: true
+log_interval: 102400
+experiment_name: allex_mimic
+out: runs/mimic
+seed: 0

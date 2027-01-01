@@ -1,0 +1,341 @@
+{
+ "title": "30 s pure-synth bidirectional sweep: Mimic teacher, Blind DAgger and Blind RLPD",
+ "horizon_steps": 1500,
+ "control_dt_s": 0.02,
+ "commanded_net_rev": 9.8632,
+ "hub": "data/allex_pen_spin_augmented/cradle_hub_synth",
+ "spoke_choice": "Chosen with the Mimic teacher only. The suggested order (cw, ccw_fast_u, cw_mid, ccw_med_u, cw_med) loses the teacher at step 1095 without noise. This order has the same five motions with the two CCW spokes swapped.",
+ "definitions": {
+  "command": "(wx, 0, 0) rad/s in the palm frame, wx = command of the reference chain",
+  "timed": "the command changes exactly on the timeline; the live hold gate is bypassed",
+  "gated": "set_omega_cmd of the task; a new spin waits until the gate has verified the hold",
+  "signed_net_rev": "turns about the palm normal, positive in the commanded direction; 0 is counted during holds",
+  "survived": "the pen is kept for all steps; spin_stuck does not end these runs",
+  "passes_with_spin_stuck": "survived, and no command unfollowed for 75 consecutive steps, which ends a training episode",
+  "stalled": "under 20% of the commanded turn in the last 1 s of a spin stage",
+  "noise_check": "sensor noise of training; students also start with up to 1 mm and 0.02 rad pen displacement",
+  "mimic_limits": "the teacher also ends when the pen strays from the reference, the students only when they lose it"
+ },
+ "statistics": "Noisy survival time is a median over 20 seeds. Noisy net revolutions are a mean over the same 20 runs.",
+ "timeline": [
+  {
+   "start": 0,
+   "end": 313,
+   "label": "CW fast 3.1",
+   "omega_cmd_x_rad_s": -3.1368
+  },
+  {
+   "start": 313,
+   "end": 377,
+   "label": "Hold",
+   "omega_cmd_x_rad_s": 0.0
+  },
+  {
+   "start": 377,
+   "end": 588,
+   "label": "CCW medium 1.8",
+   "omega_cmd_x_rad_s": 1.7823
+  },
+  {
+   "start": 588,
+   "end": 657,
+   "label": "Hold",
+   "omega_cmd_x_rad_s": 0.0
+  },
+  {
+   "start": 657,
+   "end": 938,
+   "label": "CW mid 2.5",
+   "omega_cmd_x_rad_s": -2.4506
+  },
+  {
+   "start": 938,
+   "end": 1012,
+   "label": "Hold",
+   "omega_cmd_x_rad_s": 0.0
+  },
+  {
+   "start": 1012,
+   "end": 1244,
+   "label": "CCW fast 3.1",
+   "omega_cmd_x_rad_s": 3.1368
+  },
+  {
+   "start": 1244,
+   "end": 1318,
+   "label": "Hold",
+   "omega_cmd_x_rad_s": 0.0
+  },
+  {
+   "start": 1318,
+   "end": 1500,
+   "label": "CW medium 1.8",
+   "omega_cmd_x_rad_s": -1.7823
+  }
+ ],
+ "arms": {
+  "mimic": {
+   "label": "Mimic Teacher (Privileged, 33-clip)",
+   "checkpoint": "runs/synth_mimic_converged/ckpts/02",
+   "provenance": "9 synthetic clips and 24 Cradle-Hub chains; snapshot of an 8M-step run warm-started from runs/synth_mimic",
+   "modes": {
+    "reference": {
+     "clean": {
+      "end": "completed",
+      "survived": true,
+      "steps": 1500,
+      "survived_s": 30.0,
+      "signed_net_rev": 8.9339,
+      "spins_completed": 5,
+      "spins_total": 5,
+      "stalled_s": 0.02,
+      "spin_stuck_at_step": null
+     },
+     "noisy": {
+      "runs": 20,
+      "survived": 19,
+      "median_survived_s": 30.0,
+      "mean_steps": 1483.25,
+      "mean_signed_net_rev": 8.8452,
+      "mean_stalled_s": 0.031,
+      "runs_delayed_by_gate": 0,
+      "survived_steps": [
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1165,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500
+      ],
+      "ends": {
+       "completed": 19,
+       "pen_pos_limit": 1
+      }
+     }
+    }
+   }
+  },
+  "blind_dagger": {
+   "label": "Blind DAgger (Converged, 60 iterations)",
+   "checkpoint": "runs/blind_dagger_converged",
+   "provenance": "60 iterations, 12,288,000 labels, distilled from the Mimic teacher of this table",
+   "modes": {
+    "timed": {
+     "clean": {
+      "end": "dropped",
+      "survived": false,
+      "steps": 1278,
+      "survived_s": 25.56,
+      "signed_net_rev": 7.4114,
+      "spins_completed": 4,
+      "spins_total": 5,
+      "stalled_s": 0.02,
+      "spin_stuck_at_step": null
+     },
+     "noisy": {
+      "runs": 20,
+      "survived": 2,
+      "median_survived_s": 7.99,
+      "mean_steps": 501.25,
+      "mean_signed_net_rev": 3.2646,
+      "mean_stalled_s": 0.174,
+      "runs_delayed_by_gate": 0,
+      "survived_steps": [
+       230,
+       476,
+       287,
+       455,
+       347,
+       136,
+       1500,
+       452,
+       178,
+       301,
+       526,
+       1500,
+       470,
+       940,
+       345,
+       247,
+       275,
+       523,
+       556,
+       281
+      ],
+      "ends": {
+       "completed": 2,
+       "dropped": 12,
+       "dropped+far_from_palm": 2,
+       "far_from_palm": 4
+      }
+     }
+    },
+    "gated": {
+     "clean": {
+      "end": "bridge_stuck",
+      "survived": false,
+      "steps": 439,
+      "survived_s": 8.78,
+      "signed_net_rev": 2.9558,
+      "spins_completed": 1,
+      "spins_total": 5,
+      "stalled_s": 0.02,
+      "spin_stuck_at_step": null
+     },
+     "noisy": {
+      "runs": 20,
+      "survived": 0,
+      "median_survived_s": 7.86,
+      "mean_steps": 356.9,
+      "mean_signed_net_rev": 2.4852,
+      "mean_stalled_s": 0.157,
+      "runs_delayed_by_gate": 8,
+      "survived_steps": [
+       230,
+       476,
+       287,
+       439,
+       347,
+       136,
+       439,
+       439,
+       178,
+       301,
+       439,
+       439,
+       439,
+       439,
+       345,
+       247,
+       275,
+       523,
+       439,
+       281
+      ],
+      "ends": {
+       "bridge_stuck": 8,
+       "dropped": 9,
+       "dropped+far_from_palm": 1,
+       "far_from_palm": 2
+      }
+     }
+    }
+   }
+  },
+  "blind_rlpd": {
+   "label": "Blind RLPD (FlashSAC + RLPD)",
+   "checkpoint": "runs/blind_rlpd/best",
+   "provenance": "Selected mastery snapshot; warm start and replay come from an earlier Blind DAgger run, not from the DAgger arm of this table",
+   "modes": {
+    "timed": {
+     "clean": {
+      "end": "completed",
+      "survived": true,
+      "steps": 1500,
+      "survived_s": 30.0,
+      "signed_net_rev": 9.7259,
+      "spins_completed": 5,
+      "spins_total": 5,
+      "stalled_s": 0.02,
+      "spin_stuck_at_step": null
+     },
+     "noisy": {
+      "runs": 20,
+      "survived": 20,
+      "median_survived_s": 30.0,
+      "mean_steps": 1500.0,
+      "mean_signed_net_rev": 9.7146,
+      "mean_stalled_s": 0.02,
+      "runs_delayed_by_gate": 0,
+      "survived_steps": [
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500
+      ],
+      "ends": {
+       "completed": 20
+      }
+     }
+    },
+    "gated": {
+     "clean": {
+      "end": "completed",
+      "survived": true,
+      "steps": 1500,
+      "survived_s": 30.0,
+      "signed_net_rev": 9.7259,
+      "spins_completed": 5,
+      "spins_total": 5,
+      "stalled_s": 0.02,
+      "spin_stuck_at_step": null
+     },
+     "noisy": {
+      "runs": 20,
+      "survived": 20,
+      "median_survived_s": 30.0,
+      "mean_steps": 1500.0,
+      "mean_signed_net_rev": 9.7192,
+      "mean_stalled_s": 0.02,
+      "runs_delayed_by_gate": 0,
+      "survived_steps": [
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500
+      ],
+      "ends": {
+       "completed": 20
+      }
+     }
+    }
+   }
+  }
+ }
+}

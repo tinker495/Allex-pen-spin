@@ -1,0 +1,1596 @@
+{
+  "schema": "allex_dissection:1",
+  "source": "third_party/allex_model/mjcf/ALLEX.xml",
+  "mujoco": "3.11.0",
+  "breakaway_speed_rad_s": 0.01,
+  "breakaway_hold_s": 0.4,
+  "audit": {
+    "joints": {
+      "R_Shoulder_Pitch_Joint": {
+        "range_rad": [
+          -3.316126,
+          1.745329
+        ],
+        "armature_kg_m2": 0.051135,
+        "frictionloss_nm": 1.0,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -120.0,
+          120.0
+        ],
+        "actuatorgravcomp": true,
+        "urdf_velocity_limit_rad_s": 10.0,
+        "urdf_effort_limit_nm": 120.0,
+        "kp": 5000.0,
+        "kv": 8.22
+      },
+      "R_Shoulder_Roll_Joint": {
+        "range_rad": [
+          -3.752458,
+          0.087266
+        ],
+        "armature_kg_m2": 0.051135,
+        "frictionloss_nm": 1.0,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -120.0,
+          120.0
+        ],
+        "actuatorgravcomp": true,
+        "urdf_velocity_limit_rad_s": 10.0,
+        "urdf_effort_limit_nm": 120.0,
+        "kp": 5000.0,
+        "kv": 8.22
+      },
+      "R_Shoulder_Yaw_Joint": {
+        "range_rad": [
+          -1.745329,
+          3.316126
+        ],
+        "armature_kg_m2": 0.051135,
+        "frictionloss_nm": 1.0,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -120.0,
+          120.0
+        ],
+        "actuatorgravcomp": true,
+        "urdf_velocity_limit_rad_s": 10.0,
+        "urdf_effort_limit_nm": 120.0,
+        "kp": 5000.0,
+        "kv": 8.22
+      },
+      "R_Elbow_Joint": {
+        "range_rad": [
+          -2.7925268,
+          0.0872665
+        ],
+        "armature_kg_m2": 0.021761,
+        "frictionloss_nm": 1.0,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -100.0,
+          100.0
+        ],
+        "actuatorgravcomp": true,
+        "urdf_velocity_limit_rad_s": 20.0,
+        "urdf_effort_limit_nm": 100.0,
+        "kp": 2000.0,
+        "kv": 3.71
+      },
+      "R_Wrist_Yaw_Joint": {
+        "range_rad": [
+          -0.610865,
+          4.799655
+        ],
+        "armature_kg_m2": 0.007602,
+        "frictionloss_nm": 1.0,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -60.0,
+          60.0
+        ],
+        "actuatorgravcomp": true,
+        "urdf_velocity_limit_rad_s": 30.0,
+        "urdf_effort_limit_nm": 60.0,
+        "kp": 750.0,
+        "kv": 1.28
+      },
+      "R_Wrist_Roll_Joint": {
+        "range_rad": [
+          -0.872665,
+          0.872665
+        ],
+        "armature_kg_m2": 0.001691,
+        "frictionloss_nm": 0.3,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -20.0,
+          20.0
+        ],
+        "actuatorgravcomp": true,
+        "urdf_velocity_limit_rad_s": 30.0,
+        "urdf_effort_limit_nm": 20.0,
+        "kp": 600.0,
+        "kv": 2.04
+      },
+      "R_Wrist_Pitch_Joint": {
+        "range_rad": [
+          -1.396263,
+          1.396263
+        ],
+        "armature_kg_m2": 0.001369,
+        "frictionloss_nm": 0.3,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -18.0,
+          18.0
+        ],
+        "actuatorgravcomp": true,
+        "urdf_velocity_limit_rad_s": 30.0,
+        "urdf_effort_limit_nm": 18.0,
+        "kp": 500.0,
+        "kv": 1.63
+      },
+      "R_Thumb_Yaw_Joint": {
+        "range_rad": [
+          -2.617994,
+          0.0
+        ],
+        "armature_kg_m2": 0.00801347,
+        "frictionloss_nm": 0.03874,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -1.5,
+          1.5
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 5.0,
+        "urdf_effort_limit_nm": 1.5,
+        "kp": 40.0,
+        "kv": 1.0
+      },
+      "R_Thumb_CMC_Joint": {
+        "range_rad": [
+          0.0,
+          1.570796
+        ],
+        "armature_kg_m2": 0.00339975,
+        "frictionloss_nm": 0.05879,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -4.5,
+          4.5
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 8.0,
+        "urdf_effort_limit_nm": 4.5,
+        "kp": 40.0,
+        "kv": 1.0
+      },
+      "R_Thumb_MCP_Joint": {
+        "range_rad": [
+          0.0,
+          1.570796
+        ],
+        "armature_kg_m2": 0.00154476,
+        "frictionloss_nm": 0.0185,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -3.0,
+          3.0
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 8.0,
+        "urdf_effort_limit_nm": 3.0,
+        "kp": 20.0,
+        "kv": 0.5
+      },
+      "R_Thumb_IP_Joint": {
+        "range_rad": null,
+        "armature_kg_m2": 0.0,
+        "frictionloss_nm": 0.0,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": null,
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 8.0,
+        "urdf_effort_limit_nm": 0.0,
+        "kp": null,
+        "kv": null
+      },
+      "R_Index_ABAD_Joint": {
+        "range_rad": [
+          -0.523599,
+          0.523599
+        ],
+        "armature_kg_m2": 0.000153134,
+        "frictionloss_nm": 0.01379956,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -3.5,
+          3.5
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 8.0,
+        "urdf_effort_limit_nm": 3.5,
+        "kp": 20.0,
+        "kv": 0.5
+      },
+      "R_Index_MCP_Joint": {
+        "range_rad": [
+          -0.174532,
+          1.570796
+        ],
+        "armature_kg_m2": 0.00388912,
+        "frictionloss_nm": 0.04563921,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -5.0,
+          5.0
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 8.0,
+        "urdf_effort_limit_nm": 5.0,
+        "kp": 40.0,
+        "kv": 1.0
+      },
+      "R_Index_PIP_Joint": {
+        "range_rad": [
+          0.0,
+          1.9198622
+        ],
+        "armature_kg_m2": 0.00154476,
+        "frictionloss_nm": 0.02103825,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -3.0,
+          3.0
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 10.0,
+        "urdf_effort_limit_nm": 3.0,
+        "kp": 20.0,
+        "kv": 0.5
+      },
+      "R_Index_DIP_Joint": {
+        "range_rad": null,
+        "armature_kg_m2": 0.0,
+        "frictionloss_nm": 0.0,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": null,
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 10.0,
+        "urdf_effort_limit_nm": 0.0,
+        "kp": null,
+        "kv": null
+      },
+      "R_Middle_ABAD_Joint": {
+        "range_rad": [
+          -0.523599,
+          0.523599
+        ],
+        "armature_kg_m2": 0.000153134,
+        "frictionloss_nm": 0.01379956,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -3.5,
+          3.5
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 8.0,
+        "urdf_effort_limit_nm": 3.5,
+        "kp": 20.0,
+        "kv": 0.5
+      },
+      "R_Middle_MCP_Joint": {
+        "range_rad": [
+          -0.174532,
+          1.570796
+        ],
+        "armature_kg_m2": 0.00388912,
+        "frictionloss_nm": 0.04563921,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -5.0,
+          5.0
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 8.0,
+        "urdf_effort_limit_nm": 5.0,
+        "kp": 40.0,
+        "kv": 1.0
+      },
+      "R_Middle_PIP_Joint": {
+        "range_rad": [
+          0.0,
+          1.9198622
+        ],
+        "armature_kg_m2": 0.00154476,
+        "frictionloss_nm": 0.02103825,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -3.0,
+          3.0
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 10.0,
+        "urdf_effort_limit_nm": 3.0,
+        "kp": 20.0,
+        "kv": 0.5
+      },
+      "R_Middle_DIP_Joint": {
+        "range_rad": null,
+        "armature_kg_m2": 0.0,
+        "frictionloss_nm": 0.0,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": null,
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 10.0,
+        "urdf_effort_limit_nm": 0.0,
+        "kp": null,
+        "kv": null
+      },
+      "R_Ring_ABAD_Joint": {
+        "range_rad": [
+          -0.523599,
+          0.523599
+        ],
+        "armature_kg_m2": 0.000153134,
+        "frictionloss_nm": 0.01379956,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -3.5,
+          3.5
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 8.0,
+        "urdf_effort_limit_nm": 3.5,
+        "kp": 20.0,
+        "kv": 0.5
+      },
+      "R_Ring_MCP_Joint": {
+        "range_rad": [
+          -0.174532,
+          1.570796
+        ],
+        "armature_kg_m2": 0.00388912,
+        "frictionloss_nm": 0.04563921,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -5.0,
+          5.0
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 8.0,
+        "urdf_effort_limit_nm": 5.0,
+        "kp": 40.0,
+        "kv": 1.0
+      },
+      "R_Ring_PIP_Joint": {
+        "range_rad": [
+          0.0,
+          1.9198622
+        ],
+        "armature_kg_m2": 0.00154476,
+        "frictionloss_nm": 0.02103825,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -3.0,
+          3.0
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 10.0,
+        "urdf_effort_limit_nm": 3.0,
+        "kp": 20.0,
+        "kv": 0.5
+      },
+      "R_Ring_DIP_Joint": {
+        "range_rad": null,
+        "armature_kg_m2": 0.0,
+        "frictionloss_nm": 0.0,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": null,
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 10.0,
+        "urdf_effort_limit_nm": 0.0,
+        "kp": null,
+        "kv": null
+      },
+      "R_Little_ABAD_Joint": {
+        "range_rad": [
+          -0.523599,
+          0.523599
+        ],
+        "armature_kg_m2": 0.000153134,
+        "frictionloss_nm": 0.01379956,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -3.5,
+          3.5
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 8.0,
+        "urdf_effort_limit_nm": 3.5,
+        "kp": 20.0,
+        "kv": 0.5
+      },
+      "R_Little_MCP_Joint": {
+        "range_rad": [
+          -0.174532,
+          1.570796
+        ],
+        "armature_kg_m2": 0.00388912,
+        "frictionloss_nm": 0.04563921,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -5.0,
+          5.0
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 8.0,
+        "urdf_effort_limit_nm": 5.0,
+        "kp": 40.0,
+        "kv": 1.0
+      },
+      "R_Little_PIP_Joint": {
+        "range_rad": [
+          0.0,
+          1.9198622
+        ],
+        "armature_kg_m2": 0.00154476,
+        "frictionloss_nm": 0.02103825,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": [
+          -3.0,
+          3.0
+        ],
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 10.0,
+        "urdf_effort_limit_nm": 3.0,
+        "kp": 20.0,
+        "kv": 0.5
+      },
+      "R_Little_DIP_Joint": {
+        "range_rad": null,
+        "armature_kg_m2": 0.0,
+        "frictionloss_nm": 0.0,
+        "damping_nms_rad": 0.0,
+        "actuatorfrcrange_nm": null,
+        "actuatorgravcomp": false,
+        "urdf_velocity_limit_rad_s": 10.0,
+        "urdf_effort_limit_nm": 0.0,
+        "kp": null,
+        "kv": null
+      }
+    },
+    "bodies": {
+      "R_Elbow_Link": {
+        "mass_kg": 0.784434687,
+        "diag_inertia_kg_m2": [
+          0.0007918289688995,
+          0.001534644638612,
+          0.001826444338174
+        ],
+        "com_m": [
+          -0.0231,
+          5e-05,
+          -0.0086
+        ]
+      },
+      "R_Forearm_Link": {
+        "mass_kg": 3.1,
+        "diag_inertia_kg_m2": [
+          0.003917052543262,
+          0.01588830836955,
+          0.01689145229235
+        ],
+        "com_m": [
+          -0.0079,
+          -0.0001,
+          -0.1425
+        ]
+      },
+      "R_Wrist_Roll_Link": {
+        "mass_kg": 0.172,
+        "diag_inertia_kg_m2": [
+          4.659727589e-05,
+          3.368803397e-05,
+          1.771469014e-05
+        ],
+        "com_m": [
+          -0.0004,
+          0.0003,
+          -0.023
+        ]
+      },
+      "R_Wrist_Pitch_Link": {
+        "mass_kg": 0.97383,
+        "diag_inertia_kg_m2": [
+          0.001751025141,
+          0.00137983739,
+          0.0005701374694
+        ],
+        "com_m": [
+          -0.0115,
+          -0.0061,
+          -0.1013
+        ]
+      },
+      "R_Palm_Link": {
+        "mass_kg": 0.0,
+        "diag_inertia_kg_m2": [
+          0.001,
+          0.001,
+          0.001
+        ],
+        "com_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "R_Thumb_Yaw_Link": {
+        "mass_kg": 0.032789432,
+        "diag_inertia_kg_m2": [
+          1.047862936e-05,
+          1.044061826e-05,
+          1.500975652e-06
+        ],
+        "com_m": [
+          -7.001e-06,
+          -0.002747764,
+          -0.019328997
+        ]
+      },
+      "R_Thumb_Proximal_Link": {
+        "mass_kg": 0.027231496,
+        "diag_inertia_kg_m2": [
+          8.18647506e-06,
+          7.026739015e-06,
+          1.951601357e-06
+        ],
+        "com_m": [
+          -5.9101e-05,
+          -0.015021659,
+          0.007733297
+        ]
+      },
+      "R_Thumb_Middle_Link": {
+        "mass_kg": 0.009930981,
+        "diag_inertia_kg_m2": [
+          8.846558795e-07,
+          8.109636548e-07,
+          3.270751668e-07
+        ],
+        "com_m": [
+          4.85e-07,
+          -0.006779487,
+          -0.00176946
+        ]
+      },
+      "R_Thumb_Distal_Link": {
+        "mass_kg": 0.00504,
+        "diag_inertia_kg_m2": [
+          3.653666766e-07,
+          3.440241684e-07,
+          1.050724157e-07
+        ],
+        "com_m": [
+          3.439e-06,
+          -0.005724653,
+          0.00265343
+        ]
+      },
+      "R_Thumb_Fingertip": {
+        "mass_kg": 0.0019428116799843887,
+        "diag_inertia_kg_m2": [
+          7.577246782057993e-08,
+          5.1744779464544536e-08,
+          4.439579151552094e-08
+        ],
+        "com_m": [
+          1.0641496608175643e-05,
+          -0.0015038959087507768,
+          0.005470877329421353
+        ]
+      },
+      "R_Index_Roll_Link": {
+        "mass_kg": 0.00611,
+        "diag_inertia_kg_m2": [
+          1.979800835e-07,
+          1.357177666e-07,
+          1.024453156e-07
+        ],
+        "com_m": [
+          -0.001315071,
+          0.000324987,
+          -0.001749841
+        ]
+      },
+      "R_Index_Proximal_Link": {
+        "mass_kg": 0.02387,
+        "diag_inertia_kg_m2": [
+          6.642950653e-06,
+          6.51700556e-06,
+          8.852664619e-07
+        ],
+        "com_m": [
+          -0.005831596,
+          4.2198e-05,
+          -0.01921192
+        ]
+      },
+      "R_Index_Middle_Link": {
+        "mass_kg": 0.00977,
+        "diag_inertia_kg_m2": [
+          7.395801064e-07,
+          6.707525648e-07,
+          3.192749713e-07
+        ],
+        "com_m": [
+          -0.00171781,
+          1.917e-06,
+          -0.00601352
+        ]
+      },
+      "R_Index_Distal_Link": {
+        "mass_kg": 0.00504,
+        "diag_inertia_kg_m2": [
+          3.488369153e-07,
+          3.281665762e-07,
+          1.037075906e-07
+        ],
+        "com_m": [
+          -0.002635323,
+          -3.528e-06,
+          -0.00600072
+        ]
+      },
+      "R_Index_Fingertip": {
+        "mass_kg": 0.0019428074604237692,
+        "diag_inertia_kg_m2": [
+          7.57723153610925e-08,
+          5.174469195740148e-08,
+          4.4395701445864025e-08
+        ],
+        "com_m": [
+          -0.005055417625575996,
+          -1.0651092324964815e-05,
+          -0.0012740123584774215
+        ]
+      },
+      "R_Middle_Roll_Link": {
+        "mass_kg": 0.00611,
+        "diag_inertia_kg_m2": [
+          1.979800835e-07,
+          1.357177666e-07,
+          1.024453156e-07
+        ],
+        "com_m": [
+          -0.001315071,
+          0.000324987,
+          -0.001749841
+        ]
+      },
+      "R_Middle_Proximal_Link": {
+        "mass_kg": 0.02387,
+        "diag_inertia_kg_m2": [
+          6.642950653e-06,
+          6.51700556e-06,
+          8.852664619e-07
+        ],
+        "com_m": [
+          -0.005831596,
+          4.2198e-05,
+          -0.01921192
+        ]
+      },
+      "R_Middle_Middle_Link": {
+        "mass_kg": 0.00977,
+        "diag_inertia_kg_m2": [
+          7.395801064e-07,
+          6.707525648e-07,
+          3.192749713e-07
+        ],
+        "com_m": [
+          -0.00171781,
+          1.917e-06,
+          -0.00601352
+        ]
+      },
+      "R_Middle_Distal_Link": {
+        "mass_kg": 0.00504,
+        "diag_inertia_kg_m2": [
+          3.488369153e-07,
+          3.281665762e-07,
+          1.037075906e-07
+        ],
+        "com_m": [
+          -0.002635323,
+          -3.528e-06,
+          -0.00600072
+        ]
+      },
+      "R_Middle_Fingertip": {
+        "mass_kg": 0.0019428074604237692,
+        "diag_inertia_kg_m2": [
+          7.57723153610925e-08,
+          5.174469195740148e-08,
+          4.4395701445864025e-08
+        ],
+        "com_m": [
+          -0.005055417625575996,
+          -1.0651092324964815e-05,
+          -0.0012740123584774215
+        ]
+      },
+      "R_Ring_Roll_Link": {
+        "mass_kg": 0.00611,
+        "diag_inertia_kg_m2": [
+          1.979800835e-07,
+          1.357177666e-07,
+          1.024453156e-07
+        ],
+        "com_m": [
+          -0.001315071,
+          0.000324987,
+          -0.001749841
+        ]
+      },
+      "R_Ring_Proximal_Link": {
+        "mass_kg": 0.02387,
+        "diag_inertia_kg_m2": [
+          6.642950653e-06,
+          6.51700556e-06,
+          8.852664619e-07
+        ],
+        "com_m": [
+          -0.005831596,
+          4.2198e-05,
+          -0.01921192
+        ]
+      },
+      "R_Ring_Middle_Link": {
+        "mass_kg": 0.00977,
+        "diag_inertia_kg_m2": [
+          7.395801064e-07,
+          6.707525648e-07,
+          3.192749713e-07
+        ],
+        "com_m": [
+          -0.00171781,
+          1.917e-06,
+          -0.00601352
+        ]
+      },
+      "R_Ring_Distal_Link": {
+        "mass_kg": 0.00504,
+        "diag_inertia_kg_m2": [
+          3.488369153e-07,
+          3.281665762e-07,
+          1.037075906e-07
+        ],
+        "com_m": [
+          -0.002635323,
+          -3.528e-06,
+          -0.00600072
+        ]
+      },
+      "R_Ring_Fingertip": {
+        "mass_kg": 0.0019428074604237692,
+        "diag_inertia_kg_m2": [
+          7.57723153610925e-08,
+          5.174469195740148e-08,
+          4.4395701445864025e-08
+        ],
+        "com_m": [
+          -0.005055417625575996,
+          -1.0651092324964815e-05,
+          -0.0012740123584774215
+        ]
+      },
+      "R_Little_Roll_Link": {
+        "mass_kg": 0.00611,
+        "diag_inertia_kg_m2": [
+          1.979800835e-07,
+          1.357177666e-07,
+          1.024453156e-07
+        ],
+        "com_m": [
+          -0.001315071,
+          0.000324987,
+          -0.001749841
+        ]
+      },
+      "R_Little_Proximal_Link": {
+        "mass_kg": 0.02175,
+        "diag_inertia_kg_m2": [
+          6.052960901e-06,
+          5.938201547e-06,
+          8.066420422e-07
+        ],
+        "com_m": [
+          -0.005831596,
+          4.2198e-05,
+          -0.01921192
+        ]
+      },
+      "R_Little_Middle_Link": {
+        "mass_kg": 0.00977,
+        "diag_inertia_kg_m2": [
+          7.395801064e-07,
+          6.707525648e-07,
+          3.192749713e-07
+        ],
+        "com_m": [
+          -0.00171781,
+          1.917e-06,
+          -0.00601352
+        ]
+      },
+      "R_Little_Distal_Link": {
+        "mass_kg": 0.00504,
+        "diag_inertia_kg_m2": [
+          3.488369153e-07,
+          3.281665762e-07,
+          1.037075906e-07
+        ],
+        "com_m": [
+          -0.002635323,
+          -3.528e-06,
+          -0.00600072
+        ]
+      },
+      "R_Little_Fingertip": {
+        "mass_kg": 0.0019428074604237692,
+        "diag_inertia_kg_m2": [
+          7.57723153610925e-08,
+          5.174469195740148e-08,
+          4.4395701445864025e-08
+        ],
+        "com_m": [
+          -0.005055417625575996,
+          -1.0651092324964815e-05,
+          -0.0012740123584774215
+        ]
+      }
+    },
+    "couplings": {
+      "eq_r_thumb_ip_mcp": {
+        "passive": "R_Thumb_IP_Joint",
+        "parent": "R_Thumb_MCP_Joint",
+        "polycoef": [
+          -0.0015,
+          0.6651,
+          0.0186,
+          0.1224,
+          -0.0696
+        ]
+      },
+      "eq_r_index_dip_pip": {
+        "passive": "R_Index_DIP_Joint",
+        "parent": "R_Index_PIP_Joint",
+        "polycoef": [
+          -0.003849,
+          0.4269,
+          0.06589,
+          0.136,
+          -0.04621
+        ]
+      },
+      "eq_r_middle_dip_pip": {
+        "passive": "R_Middle_DIP_Joint",
+        "parent": "R_Middle_PIP_Joint",
+        "polycoef": [
+          -0.003849,
+          0.4269,
+          0.06589,
+          0.136,
+          -0.04621
+        ]
+      },
+      "eq_r_ring_dip_pip": {
+        "passive": "R_Ring_DIP_Joint",
+        "parent": "R_Ring_PIP_Joint",
+        "polycoef": [
+          -0.003849,
+          0.4269,
+          0.06589,
+          0.136,
+          -0.04621
+        ]
+      },
+      "eq_r_little_dip_pip": {
+        "passive": "R_Little_DIP_Joint",
+        "parent": "R_Little_PIP_Joint",
+        "polycoef": [
+          -0.003849,
+          0.4269,
+          0.06589,
+          0.136,
+          -0.04621
+        ]
+      }
+    },
+    "total_finger_mass_kg": 0.2617459505216795,
+    "bodies_with_gravcomp": 0,
+    "joints_with_actuatorgravcomp": 14
+  },
+  "probes": {
+    "R_Thumb_Yaw_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.038876650390624996,
+        "pd_nominal": 0.05324234375,
+        "pd_compliant_0.1x": 0.04139267578125
+      },
+      "slip_torque_nm": 0.038876650390624996,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.03725340820312499,
+        "-": 0.040499892578124995
+      },
+      "gravity_torque_mid_rom_nm": -0.0016094271395616748,
+      "slip_pct_of_peak_torque": 2.591776692708333,
+      "torque_to_deflect_5deg_pd_nominal_nm": 3.5293985039886593,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.3878058503988659,
+      "inertia_analytic_kg_m2": 0.008076450346819855,
+      "inertia_measured_kg_m2": 0.008076450404055153,
+      "step_full_range": {
+        "amplitude_rad": 2.617994,
+        "peak_speed_rad_s": 24.072776497779742,
+        "peak_torque_nm": 1.5,
+        "rise_time_10_90_ms": 122.0,
+        "overshoot_pct": 6.303259201633371,
+        "time_to_7.02_rad_s_ms": 50.0,
+        "final_error_deg": 0.002673828403338499
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.5,
+        "peak_speed_rad_s": 8.793853101901144,
+        "peak_torque_nm": 1.5,
+        "rise_time_10_90_ms": 60.0,
+        "overshoot_pct": 10.693181956930786,
+        "time_to_7.02_rad_s_ms": 50.0,
+        "final_error_deg": 4.768915804155231e-05
+      },
+      "urdf_velocity_limit_rad_s": 5.0
+    },
+    "R_Thumb_CMC_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.032938603515625,
+        "pd_nominal": 0.051950146484375,
+        "pd_compliant_0.1x": 0.0353703125
+      },
+      "slip_torque_nm": 0.05891367675781249,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.01989580078125,
+        "-": 0.04598140625000001
+      },
+      "gravity_torque_mid_rom_nm": -0.013050852074194201,
+      "slip_pct_of_peak_torque": 1.3091928168402776,
+      "torque_to_deflect_5deg_pd_nominal_nm": 3.549448503988659,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.4078558503988659,
+      "inertia_analytic_kg_m2": 0.003480072509006213,
+      "inertia_measured_kg_m2": 0.0034801279783047536,
+      "step_full_range": {
+        "amplitude_rad": 1.570796,
+        "peak_speed_rad_s": 33.55171100564721,
+        "peak_torque_nm": 4.5,
+        "rise_time_10_90_ms": 54.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 10.0,
+        "final_error_deg": 1.6322613434915393e-05
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.5,
+        "peak_speed_rad_s": 13.939681388845637,
+        "peak_torque_nm": 4.5,
+        "rise_time_10_90_ms": 48.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 10.0,
+        "final_error_deg": 1.1295150715296283e-05
+      },
+      "urdf_velocity_limit_rad_s": 8.0
+    },
+    "R_Thumb_MCP_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.014681396484375001,
+        "pd_nominal": 0.023644775390625,
+        "pd_compliant_0.1x": 0.0158662109375
+      },
+      "slip_torque_nm": 0.018544921875,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.01236328125,
+        "-": 0.01699951171875
+      },
+      "gravity_torque_mid_rom_nm": -0.0023323824083582023,
+      "slip_pct_of_peak_torque": 0.6181640624999999,
+      "torque_to_deflect_5deg_pd_nominal_nm": 1.7638292519943295,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.19303292519943294,
+      "inertia_analytic_kg_m2": 0.0015563575035732208,
+      "inertia_measured_kg_m2": 0.0015563674136289726,
+      "step_full_range": {
+        "amplitude_rad": 1.570796,
+        "peak_speed_rad_s": 37.23587877110627,
+        "peak_torque_nm": 3.0,
+        "rise_time_10_90_ms": 54.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 8.0,
+        "final_error_deg": 4.435606124733087e-06
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.5,
+        "peak_speed_rad_s": 14.77053765924967,
+        "peak_torque_nm": 3.0,
+        "rise_time_10_90_ms": 46.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 8.0,
+        "final_error_deg": 2.893535771982025e-06
+      },
+      "urdf_velocity_limit_rad_s": 8.0
+    },
+    "R_Index_ABAD_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.0023652978710937502,
+        "pd_nominal": 0.01120169369140625,
+        "pd_compliant_0.1x": 0.0033471196289062504
+      },
+      "slip_torque_nm": 0.013834761132812502,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.0012942195898437503,
+        "-": 0.0033917478906250005
+      },
+      "gravity_torque_mid_rom_nm": -0.0010522157824422763,
+      "slip_pct_of_peak_torque": 0.3952788895089286,
+      "torque_to_deflect_5deg_pd_nominal_nm": 1.7591288119943296,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.18833248519943294,
+      "inertia_analytic_kg_m2": 0.00023108288065802675,
+      "inertia_measured_kg_m2": 0.00023110510700151844,
+      "step_full_range": {
+        "amplitude_rad": 1.047198,
+        "peak_speed_rad_s": 33.79755614565194,
+        "peak_torque_nm": 3.5,
+        "rise_time_10_90_ms": 52.0,
+        "overshoot_pct": 0.027157163183311184,
+        "time_to_7.02_rad_s_ms": 4.0,
+        "final_error_deg": 8.154942203272456e-12
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.5,
+        "peak_speed_rad_s": 17.204474552585793,
+        "peak_torque_nm": 3.5,
+        "rise_time_10_90_ms": 52.0,
+        "overshoot_pct": 0.05682026527895623,
+        "time_to_7.02_rad_s_ms": 4.0,
+        "final_error_deg": 5.422845731895296e-13
+      },
+      "urdf_velocity_limit_rad_s": 8.0
+    },
+    "R_Index_MCP_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.03751130172363282,
+        "pd_nominal": 0.056038781650390626,
+        "pd_compliant_0.1x": 0.03997554782226563
+      },
+      "slip_torque_nm": 0.045725455385742186,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.04946745872070313,
+        "-": 0.025463876352539064
+      },
+      "gravity_torque_mid_rom_nm": 0.011975462086825045,
+      "slip_pct_of_peak_torque": 0.9145091077148437,
+      "torque_to_deflect_5deg_pd_nominal_nm": 3.536297713988659,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.3947050603988659,
+      "inertia_analytic_kg_m2": 0.003970015102244263,
+      "inertia_measured_kg_m2": 0.003970080499609994,
+      "step_full_range": {
+        "amplitude_rad": 1.745328,
+        "peak_speed_rad_s": 36.26933000951774,
+        "peak_torque_nm": 5.0,
+        "rise_time_10_90_ms": 54.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 10.0,
+        "final_error_deg": 3.094355772248859e-05
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.5,
+        "peak_speed_rad_s": 13.920399977057723,
+        "peak_torque_nm": 5.0,
+        "rise_time_10_90_ms": 46.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 10.0,
+        "final_error_deg": 2.426892854050204e-05
+      },
+      "urdf_velocity_limit_rad_s": 8.0
+    },
+    "R_Index_PIP_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.014691661865234375,
+        "pd_nominal": 0.024081069824218752,
+        "pd_compliant_0.1x": 0.01590676171875
+      },
+      "slip_torque_nm": 0.021098552001953125,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.0145811982421875,
+        "-": 0.014746893676757813
+      },
+      "gravity_torque_mid_rom_nm": -9.552724224517803e-05,
+      "slip_pct_of_peak_torque": 0.7032850667317708,
+      "torque_to_deflect_5deg_pd_nominal_nm": 1.7663675019943295,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.19557117519943296,
+      "inertia_analytic_kg_m2": 0.0015546673166195633,
+      "inertia_measured_kg_m2": 0.0015547549766331086,
+      "step_full_range": {
+        "amplitude_rad": 1.9198622,
+        "peak_speed_rad_s": 43.099138958404254,
+        "peak_torque_nm": 3.0,
+        "rise_time_10_90_ms": 54.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 8.0,
+        "final_error_deg": 5.291773165563422e-06
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.4999999999999999,
+        "peak_speed_rad_s": 14.767513519187299,
+        "peak_torque_nm": 3.0,
+        "rise_time_10_90_ms": 46.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 8.0,
+        "final_error_deg": 3.182742413278943e-06
+      },
+      "urdf_velocity_limit_rad_s": 10.0
+    },
+    "R_Middle_ABAD_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.0023652978710937502,
+        "pd_nominal": 0.01120169369140625,
+        "pd_compliant_0.1x": 0.0033471196289062504
+      },
+      "slip_torque_nm": 0.013834761132812502,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.0023652978710937502,
+        "-": 0.0023652978710937502
+      },
+      "gravity_torque_mid_rom_nm": -5.064799162943223e-06,
+      "slip_pct_of_peak_torque": 0.3952788895089286,
+      "torque_to_deflect_5deg_pd_nominal_nm": 1.7591288119943296,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.18833248519943294,
+      "inertia_analytic_kg_m2": 0.00023108288065802686,
+      "inertia_measured_kg_m2": 0.00023110510618563795,
+      "step_full_range": {
+        "amplitude_rad": 1.047198,
+        "peak_speed_rad_s": 33.79755615266652,
+        "peak_torque_nm": 3.5,
+        "rise_time_10_90_ms": 52.0,
+        "overshoot_pct": 0.027161148110255162,
+        "time_to_7.02_rad_s_ms": 4.0,
+        "final_error_deg": 8.167664421998311e-12
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.5,
+        "peak_speed_rad_s": 17.204474553469314,
+        "peak_torque_nm": 3.5,
+        "rise_time_10_90_ms": 52.0,
+        "overshoot_pct": 0.05682907535122794,
+        "time_to_7.02_rad_s_ms": 4.0,
+        "final_error_deg": 5.438748505302614e-13
+      },
+      "urdf_velocity_limit_rad_s": 8.0
+    },
+    "R_Middle_MCP_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.03751130172363282,
+        "pd_nominal": 0.056038781650390626,
+        "pd_compliant_0.1x": 0.03997554782226563
+      },
+      "slip_torque_nm": 0.045725455385742186,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.04946745872070313,
+        "-": 0.025463876352539064
+      },
+      "gravity_torque_mid_rom_nm": 0.01201005584582043,
+      "slip_pct_of_peak_torque": 0.9145091077148437,
+      "torque_to_deflect_5deg_pd_nominal_nm": 3.536297713988659,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.3947050603988659,
+      "inertia_analytic_kg_m2": 0.00397001510224426,
+      "inertia_measured_kg_m2": 0.003970080501102635,
+      "step_full_range": {
+        "amplitude_rad": 1.745328,
+        "peak_speed_rad_s": 36.2693300045303,
+        "peak_torque_nm": 5.0,
+        "rise_time_10_90_ms": 54.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 10.0,
+        "final_error_deg": 3.0945676873593703e-05
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.5,
+        "peak_speed_rad_s": 13.920399988850702,
+        "peak_torque_nm": 5.0,
+        "rise_time_10_90_ms": 46.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 10.0,
+        "final_error_deg": 2.4270643412891864e-05
+      },
+      "urdf_velocity_limit_rad_s": 8.0
+    },
+    "R_Middle_PIP_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.014691661865234375,
+        "pd_nominal": 0.024081069824218752,
+        "pd_compliant_0.1x": 0.01590676171875
+      },
+      "slip_torque_nm": 0.021098552001953125,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.0145811982421875,
+        "-": 0.014746893676757813
+      },
+      "gravity_torque_mid_rom_nm": -9.290504060186858e-05,
+      "slip_pct_of_peak_torque": 0.7032850667317708,
+      "torque_to_deflect_5deg_pd_nominal_nm": 1.7663675019943295,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.19557117519943296,
+      "inertia_analytic_kg_m2": 0.001554667316619561,
+      "inertia_measured_kg_m2": 0.0015547549774806385,
+      "step_full_range": {
+        "amplitude_rad": 1.9198622,
+        "peak_speed_rad_s": 43.09913899068308,
+        "peak_torque_nm": 3.0,
+        "rise_time_10_90_ms": 54.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 8.0,
+        "final_error_deg": 5.291783923070753e-06
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.4999999999999999,
+        "peak_speed_rad_s": 14.767513563810367,
+        "peak_torque_nm": 3.0,
+        "rise_time_10_90_ms": 46.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 8.0,
+        "final_error_deg": 3.1827492769159455e-06
+      },
+      "urdf_velocity_limit_rad_s": 10.0
+    },
+    "R_Ring_ABAD_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.0023652978710937502,
+        "pd_nominal": 0.01120169369140625,
+        "pd_compliant_0.1x": 0.0033471196289062504
+      },
+      "slip_torque_nm": 0.013834761132812502,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.0033917478906250005,
+        "-": 0.0012942195898437503
+      },
+      "gravity_torque_mid_rom_nm": 0.0010420499615723215,
+      "slip_pct_of_peak_torque": 0.3952788895089286,
+      "torque_to_deflect_5deg_pd_nominal_nm": 1.7591288119943296,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.18833248519943294,
+      "inertia_analytic_kg_m2": 0.00023108288065802762,
+      "inertia_measured_kg_m2": 0.00023110510894607897,
+      "step_full_range": {
+        "amplitude_rad": 1.047198,
+        "peak_speed_rad_s": 33.797556132612996,
+        "peak_torque_nm": 3.5,
+        "rise_time_10_90_ms": 52.0,
+        "overshoot_pct": 0.02715897348875007,
+        "time_to_7.02_rad_s_ms": 4.0,
+        "final_error_deg": 8.167664421998311e-12
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.5,
+        "peak_speed_rad_s": 17.204474550958025,
+        "peak_torque_nm": 3.5,
+        "rise_time_10_90_ms": 52.0,
+        "overshoot_pct": 0.05682426763824466,
+        "time_to_7.02_rad_s_ms": 4.0,
+        "final_error_deg": 5.422845731895296e-13
+      },
+      "urdf_velocity_limit_rad_s": 8.0
+    },
+    "R_Ring_MCP_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.03751130172363282,
+        "pd_nominal": 0.056038781650390626,
+        "pd_compliant_0.1x": 0.03997554782226563
+      },
+      "slip_torque_nm": 0.045725455385742186,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.04946745872070313,
+        "-": 0.025463876352539064
+      },
+      "gravity_torque_mid_rom_nm": 0.01197546208682497,
+      "slip_pct_of_peak_torque": 0.9145091077148437,
+      "torque_to_deflect_5deg_pd_nominal_nm": 3.536297713988659,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.3947050603988659,
+      "inertia_analytic_kg_m2": 0.00397001510224426,
+      "inertia_measured_kg_m2": 0.0039700804966669246,
+      "step_full_range": {
+        "amplitude_rad": 1.745328,
+        "peak_speed_rad_s": 36.269330019480414,
+        "peak_torque_nm": 5.0,
+        "rise_time_10_90_ms": 54.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 10.0,
+        "final_error_deg": 3.094183907000953e-05
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.5,
+        "peak_speed_rad_s": 13.92039995284537,
+        "peak_torque_nm": 5.0,
+        "rise_time_10_90_ms": 46.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 10.0,
+        "final_error_deg": 2.4267536783842862e-05
+      },
+      "urdf_velocity_limit_rad_s": 8.0
+    },
+    "R_Ring_PIP_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.014691661865234375,
+        "pd_nominal": 0.024081069824218752,
+        "pd_compliant_0.1x": 0.01590676171875
+      },
+      "slip_torque_nm": 0.021098552001953125,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.0145811982421875,
+        "-": 0.014746893676757813
+      },
+      "gravity_torque_mid_rom_nm": -9.552724224519502e-05,
+      "slip_pct_of_peak_torque": 0.7032850667317708,
+      "torque_to_deflect_5deg_pd_nominal_nm": 1.7663675019943295,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.19557117519943296,
+      "inertia_analytic_kg_m2": 0.001554667316619562,
+      "inertia_measured_kg_m2": 0.0015547549748966857,
+      "step_full_range": {
+        "amplitude_rad": 1.9198622,
+        "peak_speed_rad_s": 43.09913889223574,
+        "peak_torque_nm": 3.0,
+        "rise_time_10_90_ms": 54.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 8.0,
+        "final_error_deg": 5.291761666818593e-06
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.4999999999999999,
+        "peak_speed_rad_s": 14.767513427713048,
+        "peak_torque_nm": 3.0,
+        "rise_time_10_90_ms": 46.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 8.0,
+        "final_error_deg": 3.18273505347541e-06
+      },
+      "urdf_velocity_limit_rad_s": 10.0
+    },
+    "R_Little_ABAD_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.0023652978710937502,
+        "pd_nominal": 0.01120169369140625,
+        "pd_compliant_0.1x": 0.0033471196289062504
+      },
+      "slip_torque_nm": 0.013834761132812502,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.004373569648437501,
+        "-": 0.00031239783203125006
+      },
+      "gravity_torque_mid_rom_nm": 0.002009892924528408,
+      "slip_pct_of_peak_torque": 0.3952788895089286,
+      "torque_to_deflect_5deg_pd_nominal_nm": 1.7591288119943296,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.18833248519943294,
+      "inertia_analytic_kg_m2": 0.00022917889980182153,
+      "inertia_measured_kg_m2": 0.0002292014125801869,
+      "step_full_range": {
+        "amplitude_rad": 1.047198,
+        "peak_speed_rad_s": 33.80565719724549,
+        "peak_torque_nm": 3.5,
+        "rise_time_10_90_ms": 52.0,
+        "overshoot_pct": 0.027276616500171436,
+        "time_to_7.02_rad_s_ms": 4.0,
+        "final_error_deg": 8.848303123831503e-12
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.5,
+        "peak_speed_rad_s": 17.20628651550476,
+        "peak_torque_nm": 3.5,
+        "rise_time_10_90_ms": 52.0,
+        "overshoot_pct": 0.05709352171647808,
+        "time_to_7.02_rad_s_ms": 4.0,
+        "final_error_deg": 6.058956668187999e-13
+      },
+      "urdf_velocity_limit_rad_s": 8.0
+    },
+    "R_Little_MCP_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.03751130172363282,
+        "pd_nominal": 0.056038781650390626,
+        "pd_compliant_0.1x": 0.03997554782226563
+      },
+      "slip_torque_nm": 0.045725455385742186,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.0489198484765625,
+        "-": 0.026011486596679685
+      },
+      "gravity_torque_mid_rom_nm": 0.011469373870158608,
+      "slip_pct_of_peak_torque": 0.9145091077148437,
+      "torque_to_deflect_5deg_pd_nominal_nm": 3.536297713988659,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.3947050603988659,
+      "inertia_analytic_kg_m2": 0.003968570535014585,
+      "inertia_measured_kg_m2": 0.003968635893479926,
+      "step_full_range": {
+        "amplitude_rad": 1.745328,
+        "peak_speed_rad_s": 36.27279678907935,
+        "peak_torque_nm": 5.0,
+        "rise_time_10_90_ms": 54.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 10.0,
+        "final_error_deg": 3.0894123984747774e-05
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.5,
+        "peak_speed_rad_s": 13.920770290982007,
+        "peak_torque_nm": 5.0,
+        "rise_time_10_90_ms": 46.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 10.0,
+        "final_error_deg": 2.4207412252422067e-05
+      },
+      "urdf_velocity_limit_rad_s": 8.0
+    },
+    "R_Little_PIP_Joint": {
+      "breakaway_nm": {
+        "actuator_disabled": 0.014691661865234375,
+        "pd_nominal": 0.024081069824218752,
+        "pd_compliant_0.1x": 0.01590676171875
+      },
+      "slip_torque_nm": 0.021098552001953125,
+      "breakaway_disabled_palm_up_gravity_nm": {
+        "+": 0.0145811982421875,
+        "-": 0.01480212548828125
+      },
+      "gravity_torque_mid_rom_nm": -0.00010337046532783866,
+      "slip_pct_of_peak_torque": 0.7032850667317708,
+      "torque_to_deflect_5deg_pd_nominal_nm": 1.7663675019943295,
+      "torque_to_deflect_5deg_pd_compliant_nm": 0.19557117519943296,
+      "inertia_analytic_kg_m2": 0.0015546673166195605,
+      "inertia_measured_kg_m2": 0.0015547549688253828,
+      "step_full_range": {
+        "amplitude_rad": 1.9198622,
+        "peak_speed_rad_s": 43.09913866035924,
+        "peak_torque_nm": 3.0,
+        "rise_time_10_90_ms": 54.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 8.0,
+        "final_error_deg": 5.291705675344903e-06
+      },
+      "step_0.5_rad": {
+        "amplitude_rad": 0.4999999999999999,
+        "peak_speed_rad_s": 14.767513107156008,
+        "peak_torque_nm": 3.0,
+        "rise_time_10_90_ms": 46.0,
+        "overshoot_pct": 0.0,
+        "time_to_7.02_rad_s_ms": 8.0,
+        "final_error_deg": 3.1826992913185713e-06
+      },
+      "urdf_velocity_limit_rad_s": 10.0
+    }
+  },
+  "coupling": {
+    "Thumb": {
+      "parent_joint": "R_Thumb_MCP_Joint",
+      "max_angle_error_deg": 1.1166883299449466,
+      "signed_error_at_max_deg": 1.1166883299449466,
+      "parent_at_max_angle_error_rad": 0.45553084000000005,
+      "rms_angle_error_deg": 0.7065037414240352,
+      "max_fingertip_error_mm": 0.24420373250289343,
+      "parent_at_max_fingertip_error_rad": 0.45553084000000005,
+      "rms_fingertip_error_mm": 0.15450306922390875,
+      "quartic_monotonic": true
+    },
+    "Index": {
+      "parent_joint": "R_Index_PIP_Joint",
+      "max_angle_error_deg": 7.631585638398739,
+      "signed_error_at_max_deg": -7.631585638398739,
+      "parent_at_max_angle_error_rad": 1.9198622,
+      "rms_angle_error_deg": 4.13330395195522,
+      "max_fingertip_error_mm": 1.7720019089412338,
+      "parent_at_max_fingertip_error_rad": 1.9198622,
+      "rms_fingertip_error_mm": 0.9601031372182861,
+      "quartic_monotonic": true
+    },
+    "Middle": {
+      "parent_joint": "R_Middle_PIP_Joint",
+      "max_angle_error_deg": 7.631585638398739,
+      "signed_error_at_max_deg": -7.631585638398739,
+      "parent_at_max_angle_error_rad": 1.9198622,
+      "rms_angle_error_deg": 4.13330395195522,
+      "max_fingertip_error_mm": 1.7720019089412258,
+      "parent_at_max_fingertip_error_rad": 1.9198622,
+      "rms_fingertip_error_mm": 0.9601031372182862,
+      "quartic_monotonic": true
+    },
+    "Ring": {
+      "parent_joint": "R_Ring_PIP_Joint",
+      "max_angle_error_deg": 7.631585638398739,
+      "signed_error_at_max_deg": -7.631585638398739,
+      "parent_at_max_angle_error_rad": 1.9198622,
+      "rms_angle_error_deg": 4.13330395195522,
+      "max_fingertip_error_mm": 1.7720019089412258,
+      "parent_at_max_fingertip_error_rad": 1.9198622,
+      "rms_fingertip_error_mm": 0.9601031372182861,
+      "quartic_monotonic": true
+    },
+    "Little": {
+      "parent_joint": "R_Little_PIP_Joint",
+      "max_angle_error_deg": 7.631585638398739,
+      "signed_error_at_max_deg": -7.631585638398739,
+      "parent_at_max_angle_error_rad": 1.9198622,
+      "rms_angle_error_deg": 4.13330395195522,
+      "max_fingertip_error_mm": 1.7720019089412289,
+      "parent_at_max_fingertip_error_rad": 1.9198622,
+      "rms_fingertip_error_mm": 0.9601031372182863,
+      "quartic_monotonic": true
+    }
+  },
+  "coupling_violation_deg_at_1N": {
+    "upstream": {
+      "Thumb": 16.129869411777037,
+      "Index": 15.904028247735232,
+      "Middle": 15.903158516237786,
+      "Ring": 15.905826680169683,
+      "Little": 15.912106435366058
+    },
+    "generated": {
+      "Thumb": 0.03835025861529022,
+      "Index": 0.03813859174042824,
+      "Middle": 0.03813859174042506,
+      "Ring": 0.03813859174042506,
+      "Little": 0.03813861507473941
+    }
+  },
+  "dex5s": {
+    "policy_peak_joint_speed_rad_s": 7.02,
+    "reference_clip_speed_rad_s": {
+      "p99": 2.3740168511867514,
+      "max": 10.388335585594177
+    },
+    "static_friction_nm": {
+      "min": 0.06420154217173607,
+      "median": 0.13559747586054238,
+      "max": 0.25463590955216125
+    },
+    "armature_kg_m2": {
+      "min": 6.0961481905978374e-05,
+      "median": 0.00034115859725232056,
+      "max": 0.0017669202943258273
+    },
+    "effort_limit_nm": {
+      "min": 0.75,
+      "median": 0.75,
+      "max": 1.46
+    },
+    "stiffness_nm_rad": {
+      "min": 1.0,
+      "median": 1.8935070412434383,
+      "max": 2.7113379250573715
+    }
+  },
+  "reference_clips": {
+    "max_speed_rad_s": {
+      "R_Thumb_Yaw_Joint": 4.526454448699951,
+      "R_Thumb_CMC_Joint": 7.433468341827393,
+      "R_Thumb_MCP_Joint": 6.024277210235596,
+      "R_Index_ABAD_Joint": 2.622385263442993,
+      "R_Index_MCP_Joint": 5.660468578338623,
+      "R_Index_PIP_Joint": 2.469318389892578,
+      "R_Middle_ABAD_Joint": 2.8956243991851807,
+      "R_Middle_MCP_Joint": 3.8706600666046143,
+      "R_Middle_PIP_Joint": 1.956142544746399,
+      "R_Ring_ABAD_Joint": 3.9154486656188965,
+      "R_Ring_MCP_Joint": 7.80544900894165,
+      "R_Ring_PIP_Joint": 5.684337139129639,
+      "R_Little_ABAD_Joint": 7.219473361968994,
+      "R_Little_MCP_Joint": 7.801276683807373,
+      "R_Little_PIP_Joint": 4.564879894256592
+    },
+    "max_fraction_of_limit": 0.9756811261177063
+  }
+}

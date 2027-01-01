@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{REVIEW_TITLE}} · ALLEX 우측 손 영상 리뷰</title>
+<style>
+:root{color-scheme:dark;--bg:#111416;--panel:#191d20;--raised:#23292d;--line:#343c41;--text:#eceff0;--muted:#a3adb2;--accent:#f0b44c;--ok:#6cc6a0;--bad:#ff8672;--trans:#82b8ee}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+button,input,select{font:inherit;color:inherit}
+button,select,input[type=search]{background:var(--raised);border:1px solid var(--line);border-radius:6px;min-height:36px;padding:5px 11px}
+button{cursor:pointer;white-space:nowrap}
+button:hover:not(:disabled){border-color:#66727a}
+button:disabled{opacity:.42;cursor:not-allowed}
+button[aria-pressed=true]{background:#3a301b;border-color:var(--accent);color:#ffd993}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.app{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 390px;height:100vh;height:100dvh}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;padding:11px 20px;border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0}
+header p{margin:0;color:var(--muted)}
+#progress{margin-left:auto}
+main{min-width:0;overflow:auto;padding:16px 20px}
+.player{width:min(100%,max(420px,calc((100vh - 330px)*16/9)));margin:0 auto}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}
+.stage video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+.stage:fullscreen{border-radius:0;width:100%;height:100%}
+.message{white-space:pre-line;position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:#111416ed;overflow-wrap:anywhere}
+.track{position:relative;height:34px;margin-top:6px;cursor:pointer;touch-action:none;border-radius:4px}
+.rail{position:absolute;left:0;right:0;top:14px;height:6px;border-radius:3px;background:#3a4349;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent)}
+.hold{position:absolute;top:14px;height:6px;right:0;background:repeating-linear-gradient(135deg,#69747a 0 3px,#30383d 3px 6px)}
+.mark{position:absolute;top:7px;width:3px;height:20px;margin-left:-1px;background:var(--trans);border-radius:2px;pointer-events:none}
+.mark.fail{background:var(--bad);top:4px;height:26px}
+.knob{position:absolute;top:10px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;pointer-events:none}
+.times{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+#play{min-width:92px;background:var(--accent);border-color:var(--accent);color:#1b1508;font-weight:700}
+.controls label{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.case{border-top:1px solid var(--line);padding-top:12px}
+.casehead{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.casehead h2{font-size:17px;margin:0;overflow-wrap:anywhere}
+.casehead button:first-of-type{margin-left:auto}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.facts{margin:5px 0 10px;color:var(--muted)}
+h3{font-size:14px;margin:0 0 6px}
+.empty{color:var(--muted);margin:0}
+details{margin-top:14px;color:var(--muted)}
+summary{cursor:pointer}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 16px;margin-top:8px}
+kbd{font:12px ui-monospace,monospace;background:var(--raised);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--text)}
+aside{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--panel);border-left:1px solid var(--line)}
+.filters{padding:14px;display:grid;gap:9px;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.row>button{flex:1 1 auto;padding-inline:8px}
+.row>select{flex:1;min-width:0}
+.row label{display:flex;align-items:center;gap:6px}
+input[type=search]{width:100%}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+.count{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+.count button{min-height:28px;padding:2px 9px}
+#list{list-style:none;margin:0;padding:6px;overflow:auto;flex:1;min-height:0}
+#list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;text-align:left;background:none;border-color:transparent;padding:8px 9px;white-space:normal}
+#list button:hover{background:var(--raised)}
+#list button[aria-current=true]{background:#30301f;border-color:var(--accent)}
+#list b{overflow-wrap:anywhere}
+#list small{color:var(--muted);font-size:12px}
+#list small:last-child{text-align:right}
+#list video{grid-column:1/-1;width:100%;aspect-ratio:16/9;background:#000;border-radius:4px;margin-bottom:6px;pointer-events:none}
+#list .empty{padding:20px 10px;text-align:center}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#eceff0;color:#15191b;padding:8px 14px;border-radius:6px;max-width:90vw}
+@media(max-width:1000px){
+ .app{display:block;height:auto}
+ main{overflow:visible;padding:12px}
+ header{padding:10px 12px}
+ #progress{margin-left:0}
+ .player{width:100%}
+ aside{border-left:0;border-top:1px solid var(--line)}
+ #list{max-height:70vh}
+}
+@media(pointer:coarse){button,select,input[type=search]{min-height:44px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <h1>{{REVIEW_TITLE}}</h1>
+ <p>ALLEX 우측 손 · Gym MuJoCo</p>
+ <p id="score" class="num" title="끝까지 간 실행 / 전체 실행"></p>
+ <p id="progress" class="num" aria-live="polite"></p>
+</header>
+<main>
+ <div class="player">
+  <div class="stage" id="stage">
+   <video id="video" muted playsinline preload="auto" aria-label="선택한 사례 영상"></video>
+   <div class="message" id="message" role="status">사례를 선택하세요.</div>
+  </div>
+  <div class="track" id="track" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+   <div class="rail"><div class="fill" id="fill"></div></div>
+   <div class="hold" id="hold" title="종료 후 정지 화면"></div>
+   <div id="marks"></div>
+   <div class="knob" id="knob"></div>
+  </div>
+  <div class="times num"><span id="time">0.00초</span><span id="step"></span></div>
+  <div class="controls">
+   <button id="play">재생</button>
+   <button id="frameBack" title="이전 프레임 (←)">−1프레임</button>
+   <button id="frameNext" title="다음 프레임 (→)">+1프레임</button>
+   <button id="prev" title="이전 사례 (↑)">이전 사례</button>
+   <button id="next" title="다음 사례 (↓)">다음 사례</button>
+   <label>속도 <select id="rate"></select></label>
+   <button id="auto" aria-pressed="false" title="끝나면 목록의 다음 사례 재생 (A)">연속 재생</button>
+   <button id="full" title="전체 화면 (G)">전체 화면</button>
+  </div>
+  <section class="case" id="case" hidden aria-label="선택한 사례">
+   <div class="casehead">
+    <h2 id="title"></h2><strong id="result"></strong>
+    <a id="reference" style="color:var(--trans)" target="_blank" rel="noopener" hidden>시작 클립 원본 전체 ↗</a>
+    <button id="failure" title="종료 1.5초 전부터 재생 (F)">실패 직전 재생</button>
+    <button id="reviewed" aria-pressed="false" title="검토 표시 전환 (V)">검토 표시</button>
+   </div>
+   <p class="facts num" id="facts"></p>
+  </section>
+  <details>
+   <summary>키보드 단축키</summary>
+   <div class="keys">
+    <span><kbd>Space</kbd> 재생 / 일시정지</span>
+    <span><kbd>←</kbd> <kbd>→</kbd> 1프레임 이동</span>
+    <span><kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd> 1초 이동</span>
+    <span><kbd>↑</kbd> <kbd>↓</kbd> 이전 / 다음 사례</span>
+    <span><kbd>[</kbd> <kbd>]</kbd> 느리게 / 빠르게</span>
+    <span><kbd>Home</kbd> 처음으로</span>
+    <span><kbd>F</kbd> 실패 직전 재생</span>
+    <span><kbd>V</kbd> 검토 표시 전환</span>
+    <span><kbd>A</kbd> 연속 재생 전환</span>
+    <span><kbd>G</kbd> 전체 화면</span>
+    <span><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 검색 나가기</span>
+   </div>
+  </details>
+ </div>
+</main>
+<aside aria-label="사례 목록">
+ <div class="filters">
+  <div class="row" id="views" role="group" aria-label="모아보기">
+   <button data-view="all">모든 결과</button>
+   <button data-view="fail">실패만</button>
+   <button data-view="starts">클립별 대표</button>
+  </div>
+  <div class="row" id="groups" role="group" aria-label="평가 종류"></div>
+  <input type="search" id="search" placeholder="사례, 클립, 시드, 종료 사유 검색" aria-label="사례 검색" autocomplete="off">
+  <div class="row">
+   <select id="clip" aria-label="시작 클립"><option value="">모든 시작 클립</option></select>
+   <select id="origin" aria-label="시작 위치"><option value="">모든 시작 위치</option><option value="first">첫 프레임부터</option><option value="mid">클립 중간부터</option></select>
+   <label><input type="checkbox" id="unreviewed"> 미검토만</label>
+  </div>
+  <div class="count num"><span id="count" aria-live="polite"></span><button id="reset">필터 초기화</button></div>
+ </div>
+ <ul id="list"></ul>
+</aside>
+</div>
+<div id="toast" role="status" hidden></div>
+<script id="review-data" type="application/json">__REVIEW_DATA__</script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const video = $('video');
+const GROUPS = {noise:'관측 노이즈',pd:'PD 단독',single:'단일 클립'};
+const REASONS = {clip_completed:'클립 완료', pen_pos_limit:'펜 위치 한계 초과', pen_axis_limit:'펜 축 한계 초과', dropped:'펜 낙하', unstable:'시뮬레이션 불안정'};
+const RATES = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
+const HOLD = 0.8, BEFORE_FAILURE = 1.5;
+
+const el = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+};
+const showMessage = text => { $('message').textContent = text || ''; $('message').hidden = !text; };
+
+const raw = $('review-data').textContent.trim();
+let cases = [];
+try {
+  cases = JSON.parse(raw);
+  if (!Array.isArray(cases)) throw new Error('not an array');
+} catch (_) {
+  cases = [];
+  showMessage('리뷰 데이터를 읽을 수 없습니다. 생성 스크립트가 JSON 배열을 넣었는지 확인하세요.');
+}
+const order = new Map(cases.map((c, i) => [c.id, i]));
+const fpsOf = c => c.fps || 50;
+const endOf = c => c.steps / fpsOf(c);
+const failed = c => !c.success;
+const originOf = c => c.start > 0 ? 'mid' : 'first';
+const verdict = c => c.success ? '성공' : '실패';
+const reasonOf = c => REASONS[c.reason] || c.reason;
+const sec = t => t.toFixed(2) + '초';
+
+// 클립마다 시작 프레임이 가장 앞선 단일 사례 하나
+const starts = new Map();
+for (const c of cases) {
+  if (c.group !== 'single') continue;
+  const best = starts.get(c.clip);
+  if (!best || c.start < best.start) starts.set(c.clip, c);
+}
+const startIds = new Set([...starts.values()].map(c => c.id));
+const haystack = new Map(cases.map(c => [c.id, [c.id, c.clip, c.seed, 'seed' + c.seed, c.reason, reasonOf(c),
+  GROUPS[c.group], verdict(c)].join(' ').toLowerCase()]));
+
+// file:// 페이지끼리 저장소를 공유할 수 있어 진행 중에도 같은 경로와 제목으로 검토 표시를 유지
+let hash = 2166136261;
+const identity = document.title + location.pathname;
+for (let i = 0; i < identity.length; i++) hash = Math.imul(hash ^ identity.charCodeAt(i), 16777619);
+const storeKey = 'mimic-review:' + location.pathname + ':' + (hash >>> 0).toString(36);
+let reviewed = new Set(), storageOk = true;
+try {
+  const saved = JSON.parse(localStorage.getItem(storeKey) || '[]');
+  if (Array.isArray(saved)) reviewed = new Set(saved.filter(id => order.has(id)));
+} catch (_) { storageOk = false; }
+
+const filter = {view:'all', group:'all'};
+let visible = [], current = null, continuous = false;
+let ready = false, startAt = 0, wantPlay = false, target = null, toastTimer = 0;
+
+function toast(text) {
+  $('toast').textContent = text; $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 2200);
+}
+function showProgress() {
+  $('progress').textContent = `검토 ${reviewed.size} / ${cases.length}` + (storageOk ? '' : ' · 이 창을 닫으면 표시가 사라집니다');
+}
+
+/* 목록 */
+function applyFilters() {
+  const words = $('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const clip = $('clip').value, origin = $('origin').value, todo = $('unreviewed').checked;
+  visible = cases.filter(c =>
+    (filter.view !== 'fail' || failed(c)) &&
+    (filter.view === 'starts' ? startIds.has(c.id) : filter.group === 'all' || c.group === filter.group) &&
+    (!clip || c.clip === clip) &&
+    (!origin || originOf(c) === origin) &&
+    (!todo || !reviewed.has(c.id)) &&
+    words.every(w => haystack.get(c.id).includes(w)));
+  for (const b of $('views').children) b.setAttribute('aria-pressed', b.dataset.view === filter.view);
+  for (const b of $('groups').children) {
+    b.setAttribute('aria-pressed', b.dataset.group === (filter.view === 'starts' ? 'single' : filter.group));
+    b.disabled = filter.view === 'starts';
+  }
+  renderList();
+}
+function renderList() {
+  const list = $('list'), fragment = document.createDocumentFragment();
+  for (const v of list.querySelectorAll('video')) { v.removeAttribute('src'); v.load(); }
+  for (const c of visible) {
+    const item = el('li'), button = el('button');
+    button.dataset.id = c.id;
+    if (filter.view === 'starts') {
+      const thumb = el('video');
+      thumb.muted = true; thumb.preload = 'metadata'; thumb.tabIndex = -1;
+      thumb.setAttribute('aria-hidden', 'true');
+      thumb.src = c.video + '#t=0.001';
+      button.append(thumb);
+    }
+    button.append(
+      el('b', c.id), el('span', verdict(c), c.success ? 'ok' : 'bad'),
+      el('small', `${GROUPS[c.group] || c.group} · ${c.clip} · 시드 ${c.seed}`),
+      el('small', sec(endOf(c)), 'num'),
+      el('small', reasonOf(c)),
+      el('small', reviewed.has(c.id) ? '검토함' : ''));
+    item.append(button); fragment.append(item);
+  }
+  if (!visible.length) fragment.append(el('li', cases.length ? '조건에 맞는 사례가 없습니다.' : '표시할 사례가 없습니다.', 'empty'));
+  list.replaceChildren(fragment);
+  const fails = visible.filter(failed).length;
+  $('count').textContent = `${visible.length}개 · 성공 ${visible.length - fails} · 실패 ${fails}`;
+  markCurrent();
+}
+function markCurrent() {
+  for (const b of $('list').querySelectorAll('button')) {
+    const on = !!current && b.dataset.id === current.id;
+    b.setAttribute('aria-current', on);
+    if (on) {
+      // scrollIntoView는 모바일에서 페이지 전체를 움직이므로 목록만 스크롤
+      const box = $('list').getBoundingClientRect(), r = b.getBoundingClientRect();
+      if (r.top < box.top) $('list').scrollTop -= box.top - r.top + 6;
+      else if (r.bottom > box.bottom) $('list').scrollTop += r.bottom - box.bottom + 6;
+    }
+  }
+  $('prev').disabled = !neighbor(-1);
+  $('next').disabled = !neighbor(1);
+}
+// 현재 사례가 필터에서 빠져도 원래 순서를 기준으로 이웃을 찾음
+function neighbor(dir) {
+  if (!current) return visible[0];
+  const at = order.get(current.id);
+  return dir > 0 ? visible.find(c => order.get(c.id) > at)
+                 : [...visible].reverse().find(c => order.get(c.id) < at);
+}
+function go(dir) {
+  const c = neighbor(dir);
+  if (c) select(c, true);
+  else toast(dir > 0 ? '목록의 마지막 사례입니다.' : '목록의 첫 사례입니다.');
+}
+
+/* 재생 */
+const duration = () => ready && Number.isFinite(video.duration) ? video.duration : current ? endOf(current) + HOLD : 0;
+const now = () => target != null ? target : ready ? video.currentTime : startAt;
+const frameAt = t => Math.floor(t * fpsOf(current) + 1e-4);
+
+function play() {
+  if (!current) return;
+  if (!ready) { wantPlay = true; return; }
+  const promise = video.play();
+  if (promise) promise.catch(e => {
+    if (e.name === 'NotAllowedError') toast('브라우저가 자동 재생을 막았습니다. 재생을 눌러 주세요.');
+  });
+}
+function pause() { wantPlay = false; video.pause(); }
+function toggle() { if (video.paused && !wantPlay) play(); else pause(); }
+
+// 프레임 경계의 반올림 오차를 피하려고 프레임 중앙으로 이동
+function seekFrame(frame) {
+  if (!current) return;
+  const fps = fpsOf(current), last = Math.max(0, Math.ceil(duration() * fps - 1e-4) - 1);
+  const t = (Math.min(last, Math.max(0, frame)) + 0.5) / fps;
+  if (ready) { target = t; video.currentTime = t; } else startAt = t;
+  updateTime();
+}
+const seek = t => { if (current) seekFrame(frameAt(Math.max(0, t))); };
+function stepFrame(n) { if (current) { pause(); seekFrame(frameAt(now()) + n); } }
+function playFrom(t) { seek(t); play(); }
+
+function select(c, autoplay) {
+  current = c; ready = false; startAt = 0; target = null; wantPlay = autoplay;
+  showMessage('');
+  try { history.replaceState(null, '', '#' + c.id); } catch (_) {}
+  video.src = c.video;
+  video.defaultPlaybackRate = video.playbackRate = Number($('rate').value);
+  video.load();
+  renderCase(); markCurrent(); updateTime(); updatePlay();
+}
+function playFailure() {
+  if (current && !current.success) playFrom(endOf(current) - BEFORE_FAILURE);
+}
+function setRate(value) {
+  $('rate').value = String(value);
+  video.defaultPlaybackRate = video.playbackRate = value;
+}
+function changeRate(dir) {
+  const i = RATES.indexOf(Number($('rate').value)) + dir;
+  if (RATES[i]) { setRate(RATES[i]); toast(`${RATES[i]}배속`); }
+}
+function setContinuous() {
+  continuous = !continuous;
+  $('auto').setAttribute('aria-pressed', continuous);
+}
+function fullscreen() {
+  const request = document.fullscreenElement ? document.exitFullscreen() : $('stage').requestFullscreen && $('stage').requestFullscreen();
+  if (request && request.catch) request.catch(() => toast('전체 화면을 열 수 없습니다.'));
+}
+
+/* 선택 사례 */
+function renderCase() {
+  const c = current;
+  $('case').hidden = false;
+  $('title').textContent = c.id;
+  $('result').textContent = `${verdict(c)} · ${reasonOf(c)}`;
+  $('result').className = c.success ? 'ok' : 'bad';
+  $('facts').textContent = [GROUPS[c.group] || c.group, `${c.clip}, 시작 프레임 ${c.start}`, `시드 ${c.seed}`,
+    `${c.steps}스텝 (${sec(endOf(c))})`, Number.isFinite(c.reward) ? `보상 ${c.reward.toFixed(1)}` : ''].filter(Boolean).join(' · ');
+  $('reference').hidden = !c.reference;
+  if (c.reference) $('reference').href = c.reference;
+  $('failure').disabled = c.success;
+  renderMarks(); renderReviewed();
+}
+function renderMarks() {
+  const total = duration(), end = endOf(current);
+  const mark = (t, title, cls) => {
+    const m = el('div', null, 'mark' + cls);
+    m.style.left = Math.min(100, t / total * 100) + '%'; m.title = title;
+    return m;
+  };
+  $('marks').replaceChildren(...(current.success ? [] : [mark(end, reasonOf(current), ' fail')]));
+  $('hold').style.left = Math.min(100, end / total * 100) + '%';
+}
+function renderReviewed() {
+  const on = !!current && reviewed.has(current.id);
+  $('reviewed').setAttribute('aria-pressed', on);
+  $('reviewed').textContent = on ? '검토함' : '검토 표시';
+  showProgress();
+}
+function toggleReviewed() {
+  if (!current) return;
+  if (!reviewed.delete(current.id)) reviewed.add(current.id);
+  try { localStorage.setItem(storeKey, JSON.stringify([...reviewed])); storageOk = true; }
+  catch (_) { storageOk = false; }
+  renderReviewed(); applyFilters();
+}
+function updateTime() {
+  if (!current) return;
+  const t = Math.min(now(), duration()), total = duration(), pct = total ? t / total * 100 : 0;
+  $('fill').style.width = $('knob').style.left = pct + '%';
+  $('time').textContent = `${sec(t)} / ${sec(total)}`;
+  const step = Math.min(frameAt(t), current.steps);
+  $('step').textContent = `스텝 ${step} / ${current.steps}` + (t > endOf(current) + 1 / fpsOf(current) ? ' · 종료 후 정지 화면' : '');
+  $('track').setAttribute('aria-valuemax', total.toFixed(2));
+  $('track').setAttribute('aria-valuenow', t.toFixed(2));
+  $('track').setAttribute('aria-valuetext', `${sec(t)}, 스텝 ${step}`);
+}
+function updatePlay() { $('play').textContent = video.paused && !wantPlay ? '재생' : '일시정지'; }
+function tick() { updateTime(); if (!video.paused) requestAnimationFrame(tick); }
+
+/* 영상 이벤트 */
+video.addEventListener('loadedmetadata', () => {
+  if (!current || video.readyState < 1) return;
+  ready = true;
+  video.playbackRate = Number($('rate').value);
+  if (startAt > 0) seek(startAt);
+  renderMarks(); updateTime();
+  if (wantPlay) { wantPlay = false; play(); }
+});
+video.addEventListener('seeked', () => { if (!video.seeking) target = null; updateTime(); });
+video.addEventListener('play', () => { updatePlay(); requestAnimationFrame(tick); });
+video.addEventListener('pause', () => { updatePlay(); updateTime(); });
+video.addEventListener('ended', () => { updateTime(); updatePlay(); if (continuous) go(1); });
+video.addEventListener('error', () => {
+  if (!current) return;
+  wantPlay = false; updatePlay();
+  showMessage(`영상을 열 수 없습니다: ${current.video}\nHTML 파일과 영상 폴더의 위치를 확인하세요.`);
+});
+video.addEventListener('click', toggle);
+
+/* 조작 */
+const track = $('track');
+const drag = e => {
+  const r = track.getBoundingClientRect();
+  seek(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * duration());
+};
+let dragging = false;
+track.addEventListener('pointerdown', e => {
+  if (!current || e.button) return;
+  dragging = true; track.setPointerCapture(e.pointerId); drag(e);
+});
+track.addEventListener('pointermove', e => { if (dragging) drag(e); });
+for (const type of ['pointerup', 'pointercancel']) track.addEventListener(type, () => { dragging = false; });
+
+for (const r of RATES) { const o = el('option', r + '×'); o.value = String(r); $('rate').append(o); }
+setRate(1);
+$('rate').addEventListener('change', () => { setRate(Number($('rate').value)); $('rate').blur(); });
+$('play').addEventListener('click', toggle);
+$('frameBack').addEventListener('click', () => stepFrame(-1));
+$('frameNext').addEventListener('click', () => stepFrame(1));
+$('prev').addEventListener('click', () => go(-1));
+$('next').addEventListener('click', () => go(1));
+$('auto').addEventListener('click', setContinuous);
+$('full').addEventListener('click', fullscreen);
+$('failure').addEventListener('click', playFailure);
+$('reviewed').addEventListener('click', toggleReviewed);
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  // 시작 화면 보기에서는 첫 프레임에 멈춘 채로 연다
+  if (b) select(cases[order.get(b.dataset.id)], filter.view !== 'starts');
+});
+
+function filterAndShow() {
+  applyFilters();
+  if (visible.length && !visible.includes(current)) select(visible[0], false);
+}
+for (const [key, label] of [['all', '전체'], ...Object.entries(GROUPS)]) {
+  const n = key === 'all' ? cases.length : cases.filter(c => c.group === key).length;
+  if (!n) continue;
+  const b = el('button', `${label} ${n}`);
+  b.dataset.group = key;
+  b.addEventListener('click', () => { filter.group = key; filterAndShow(); });
+  $('groups').append(b);
+}
+for (const b of $('views').children) {
+  if (b.dataset.view === 'fail') b.textContent += ` ${cases.filter(failed).length}`;
+  if (b.dataset.view === 'starts') b.textContent += ` ${startIds.size}`;
+  b.addEventListener('click', () => { filter.view = b.dataset.view; filterAndShow(); });
+}
+// 정책의 두 점수. 첫 프레임 실행은 쥐는 동작부터, 중간 실행은 이미 쥔 상태에서 시작
+$('score').textContent = [['first', '첫 프레임부터'], ['mid', '클립 중간부터']].map(([origin, label]) => {
+  const runs = cases.filter(c => c.group !== 'pd' && originOf(c) === origin);
+  if (!runs.length) return '';
+  const fails = runs.filter(failed).length, minutes = runs.reduce((sum, c) => sum + endOf(c), 0) / 60;
+  return `${label} ${runs.length - fails}/${runs.length} 완주 (분당 실패 ${(fails / minutes).toFixed(2)}회)`;
+}).filter(Boolean).join(' · ');
+for (const name of [...new Set(cases.map(c => c.clip))].sort()) {
+  const o = el('option', name); o.value = name; $('clip').append(o);
+}
+$('search').addEventListener('input', applyFilters);
+$('clip').addEventListener('change', () => { filterAndShow(); $('clip').blur(); });
+$('origin').addEventListener('change', () => { filterAndShow(); $('origin').blur(); });
+$('unreviewed').addEventListener('change', applyFilters);
+$('reset').addEventListener('click', () => {
+  filter.view = filter.group = 'all';
+  $('search').value = $('clip').value = $('origin').value = ''; $('unreviewed').checked = false;
+  applyFilters();
+});
+
+// 마우스로 누른 버튼에 포커스가 남으면 Space가 그 버튼을 다시 누르게 됨
+document.addEventListener('click', e => {
+  const control = e.detail > 0 && e.target.closest('button,input[type=checkbox]');
+  if (control) control.blur();
+});
+// 한글 입력 상태에서도 동작하도록 문자가 아닌 키 위치(code)를 사용
+const KEYS = {
+  Space: toggle, ArrowUp: () => go(-1), ArrowDown: () => go(1),
+  ArrowLeft: e => e.shiftKey ? seek(now() - 1) : stepFrame(-1),
+  ArrowRight: e => e.shiftKey ? seek(now() + 1) : stepFrame(1),
+  BracketLeft: () => changeRate(-1), BracketRight: () => changeRate(1),
+  Home: () => seek(0), KeyF: playFailure, KeyV: toggleReviewed,
+  KeyA: setContinuous, KeyG: fullscreen, Slash: () => $('search').focus()
+};
+const REPEATABLE = new Set(['ArrowLeft', 'ArrowRight']);
+document.addEventListener('keydown', e => {
+  if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target === $('search')) { if (e.code === 'Escape') $('search').blur(); return; }
+  if (e.target.closest('select') || (e.code === 'Space' && e.target.closest('button,summary,input'))) return;
+  const action = KEYS[e.code];
+  if (!action) return;
+  e.preventDefault();
+  if (!e.repeat || REPEATABLE.has(e.code)) action(e);
+});
+
+showProgress();
+applyFilters();
+if (visible.length) select(visible.find(c => c.id === (location.hash || '').slice(1)) || visible[0], false);
+else for (const id of ['play', 'frameBack', 'frameNext', 'auto', 'full']) $(id).disabled = true;
+})();
+</script>
+</body>
+</html>
